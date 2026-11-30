@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --brand-blue: #0875D1;
+    --brand-green: #43B849;
+    --brand-navy: #102B50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* High contrast mode */
+  html.high-contrast {
+    filter: contrast(125%);
+  }
+
+  html.high-contrast body {
+    background-color: #000000 !important;
+    color: #FFFFFF !important;
+  }
+
+  html.high-contrast .bg-white,
+  html.high-contrast .bg-brand-light-bg,
+  html.high-contrast .bg-slate-50 {
+    background-color: #121820 !important;
+    color: #FFFFFF !important;
+    border-color: #43B849 !important;
+  }
+
+  html.high-contrast .text-slate-600,
+  html.high-contrast .text-slate-500,
+  html.high-contrast .text-slate-700 {
+    color: #E2E8F0 !important;
+  }
+
+  /* Font size multipliers */
+  html.font-normal {
+    font-size: 16px;
+  }
+
+  html.font-large {
+    font-size: 18px;
+  }
+
+  html.font-xlarge {
+    font-size: 20px;
+  }
+
+  /* Accessible focus indicators */
+  *:focus-visible {
+    outline: 3px solid #0875D1;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

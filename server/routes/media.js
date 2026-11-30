@@ -1,0 +1,142 @@
+import express from 'express';
+import multer from 'multer';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { db } from '../db.js';
+import { requireAuth, logActivity } from '../auth.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
+
+// Ensure upload directory exists
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+// Multer storage
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, UPLOAD_DIR);
+  },
+  filename: (req, file, cb) => {
+    const ext = path.extname(file.originalname);
+    const safeBase = path.basename(file.originalname, ext).replace(/[^a-zA-Z0-9_-]/g, '_');
+    const unique = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    cb(null, `${safeBase}-${unique}${ext}`);
+  }
+});
+
+const fileFilter = (req, file, cb) => {
+  const allowed = /jpeg|jpg|png|webp|svg|gif|mp4|webm|quicktime/;
+  const ext = path.extname(file.originalname).toLowerCase().replace('.', '');
+  const mime = file.mimetype.toLowerCase();
+
+  if (allowed.test(ext) || allowed.test(mime)) {
+    cb(null, true);
+  } else {
+    cb(new Error('Faqat rasm yoki video formatlari qabul qilinadi (.jpg, .png, .webp, .svg, .mp4, .webm)'));
+  }
+};
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 100 * 1024 * 1024 }, // up to 100MB
+  fileFilter,
+});
+
+const router = express.Router();
+
+// GET /api/media (protected)
+router.get('/', requireAuth, async (req, res) => {
+  try {
+    const { category } = req.query;
+    let query = 'SELECT * FROM media';
+    const params = [];
+    if (category && category !== 'all') {
+      query += ' WHERE file_category = ?';
+      params.push(category);
+    }
+    query += ' ORDER BY id DESC';
+
+    const mediaList = await db.prepare(query).all(...params);
+    res.json({ success: true, count: mediaList.length, media: mediaList });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// POST /api/media/upload (protected)
+router.post('/upload', requireAuth, upload.single('file'), async (req, res) => {
+  try {
+    if (!req.file) {
+      return res.status(400).json({ success: false, error: 'Fayl yuklanmadi.' });
+    }
+
+    const file = req.file;
+    const isVideo = file.mimetype.startsWith('video');
+    const category = req.body.category || (isVideo ? 'video' : 'image');
+    const fileUrl = `/uploads/${file.filename}`;
+
+    const stmt = db.prepare(`
+      INSERT INTO media (filename, original_name, mime_type, file_size, file_url, file_category)
+      VALUES (?, ?, ?, ?, ?, ?)
+    `);
+
+    const result = await stmt.run(
+      file.filename,
+      file.originalname,
+      file.mimetype,
+      file.size,
+      fileUrl,
+      category
+    );
+
+    await logActivity(req.user.id, req.user.username, 'Fayl yuklandi', `Fayl: ${file.originalname} (${(file.size / 1024).toFixed(1)} KB)`, req.ip);
+
+    res.json({
+      success: true,
+      message: 'Fayl muvaffaqiyatli yuklandi!',
+      file: {
+        id: result.lastInsertRowid,
+        filename: file.filename,
+        original_name: file.originalname,
+        url: fileUrl,
+        size: file.size,
+        mime_type: file.mimetype,
+        category,
+      }
+    });
+  } catch (err) {
+    console.error('Media upload error:', err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// DELETE /api/media/:id (protected)
+router.delete('/:id', requireAuth, async (req, res) => {
+  try {
+    const id = req.params.id;
+    const item = await db.prepare('SELECT * FROM media WHERE id = ?').get(id);
+    if (!item) return res.status(404).json({ success: false, error: 'Fayl topilmadi.' });
+
+    // Remove file from disk
+    const diskPath = path.join(UPLOAD_DIR, item.filename);
+    if (fs.existsSync(diskPath)) {
+      try {
+        fs.unlinkSync(diskPath);
+      } catch (e) {
+        console.error('Could not remove file from disk:', e);
+      }
+    }
+
+    await db.prepare('DELETE FROM media WHERE id = ?').run(id);
+
+    await logActivity(req.user.id, req.user.username, 'Fayl o‘chirildi', `Fayl: ${item.original_name}`, req.ip);
+
+    res.json({ success: true, message: 'Fayl muvaffaqiyatli o‘chirildi!' });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+export default router;

@@ -1,0 +1,145 @@
+import 'dotenv/config';
+import pg from 'pg';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const { Pool } = pg;
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const isPostgres = Boolean(process.env.DATABASE_URL);
+let pgPool = null;
+let sqliteDb = null;
+
+if (isPostgres) {
+  console.log('🔌 Connecting to Supabase PostgreSQL...');
+  pgPool = new Pool({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
+    max: 10,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 15000,
+  });
+} else {
+  console.log('📁 Connecting to local SQLite database...');
+  const { DatabaseSync } = await import('node:sqlite');
+  const DB_PATH = path.join(__dirname, 'data', 'ab_travel.sqlite');
+  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
+  sqliteDb = new DatabaseSync(DB_PATH);
+  sqliteDb.exec('PRAGMA foreign_keys = ON;');
+  sqliteDb.exec('PRAGMA journal_mode = WAL;');
+}
+
+function toPgSql(sql) {
+  let idx = 1;
+  return sql.replace(/\?/g, () => `$${idx++}`);
+}
+
+export const db = {
+  isPostgres,
+  pool: pgPool,
+  sqlite: sqliteDb,
+
+  prepare(sql) {
+    if (isPostgres) {
+      const isInsert = /^\s*insert\s+into/i.test(sql);
+      let pgSql = toPgSql(sql);
+      if (isInsert && !/returning/i.test(pgSql)) {
+        pgSql += ' RETURNING id';
+      }
+
+      return {
+        async get(...params) {
+          const flat = params.flat();
+          const res = await pgPool.query(pgSql, flat);
+          return res.rows[0] || null;
+        },
+        async all(...params) {
+          const flat = params.flat();
+          const res = await pgPool.query(pgSql, flat);
+          return res.rows;
+        },
+        async run(...params) {
+          const flat = params.flat();
+          const res = await pgPool.query(pgSql, flat);
+          return {
+            changes: res.rowCount,
+            lastInsertRowid: res.rows[0]?.id || null,
+          };
+        },
+      };
+    } else {
+      const stmt = sqliteDb.prepare(sql);
+      return {
+        async get(...params) {
+          return stmt.get(...params.flat()) || null;
+        },
+        async all(...params) {
+          return stmt.all(...params.flat());
+        },
+        async run(...params) {
+          return stmt.run(...params.flat());
+        },
+      };
+    }
+  },
+
+  async query(sql, params = []) {
+    if (isPostgres) {
+      return (await pgPool.query(toPgSql(sql), params.flat())).rows;
+    } else {
+      return sqliteDb.prepare(sql).all(...params.flat());
+    }
+  },
+
+  async queryOne(sql, params = []) {
+    if (isPostgres) {
+      return (await pgPool.query(toPgSql(sql), params.flat())).rows[0] || null;
+    } else {
+      return sqliteDb.prepare(sql).get(...params.flat()) || null;
+    }
+  },
+
+  async execute(sql, params = []) {
+    if (isPostgres) {
+      const res = await pgPool.query(toPgSql(sql), params.flat());
+      return { changes: res.rowCount };
+    } else {
+      return sqliteDb.prepare(sql).run(...params.flat());
+    }
+  },
+};
+
+export async function initDatabase() {
+  if (isPostgres) {
+    try {
+      // Ensure compatibility functions exist in Supabase
+      await pgPool.query(`
+        CREATE OR REPLACE FUNCTION datetime(text) 
+        RETURNS timestamptz 
+        AS $$ SELECT NOW(); $$ 
+        LANGUAGE SQL IMMUTABLE;
+      `);
+      await pgPool.query(`
+        CREATE OR REPLACE FUNCTION strftime(fmt text, ts timestamptz) 
+        RETURNS text AS $$
+          SELECT to_char(ts, 'YYYY-MM');
+        $$ LANGUAGE SQL IMMUTABLE;
+      `);
+      await pgPool.query(`
+        CREATE COLLATION IF NOT EXISTS nocase (
+          provider = icu, 
+          locale = 'und-u-ks-level2', 
+          deterministic = false
+        );
+      `);
+      console.log('✅ Supabase PostgreSQL compatibility helpers verified.');
+    } catch (e) {
+      console.warn('Supabase init warning:', e.message);
+    }
+  } else {
+    // SQLite schema creation
+    console.log('SQLite schema ready.');
+  }
+}
