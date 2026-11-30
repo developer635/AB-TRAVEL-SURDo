@@ -42,6 +42,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
   const highlight = (dynamicHero ? dynamicHero[`highlight_${language}`] : null) || t.hero.titleHighlight;
   const subtitle = (dynamicHero ? dynamicHero[`description_${language}`] : null) || t.hero.subtitle;
   const badge = (dynamicHero ? dynamicHero[`badge_${language}`] : null) || t.hero.badge;
+  const featureSurdo = (dynamicHero ? dynamicHero[`feature_surdo_${language}`] : null) || t.hero.features.surdo;
+  const featureTransport = (dynamicHero ? dynamicHero[`feature_transport_${language}`] : null) || t.hero.features.transport;
+  const featureSafety = (dynamicHero ? dynamicHero[`feature_safety_${language}`] : null) || t.hero.features.safety;
+  const featureInclusive = (dynamicHero ? dynamicHero[`feature_inclusive_${language}`] : null) || t.hero.features.inclusive;
 
   return (
     <section 
@@ -124,65 +128,75 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               </button>
             </div>
 
-            {/* Below main hero content: 4 Compact Benefits */}
-            <div className="pt-8 w-full border-t border-white/15">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
+            {/* Below main hero content: 4 Creative Floating Glassmorphism Cards */}
+            <div className="pt-8 w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                 
                 {/* 1. Surdo-gidlar */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center flex-shrink-0 text-brand-green">
+                <div className="group relative overflow-hidden flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#102B50]/80 via-[#0b1d36]/70 to-[#102B50]/50 backdrop-blur-xl border border-white/20 hover:border-brand-green/60 shadow-[0_8px_30px_rgb(0,0,0,0.35)] hover:shadow-[0_12px_36px_rgba(67,184,73,0.25)] transition-all duration-300 transform hover:-translate-y-1">
+                  {/* Creative ambient corner glow */}
+                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-brand-green/20 rounded-full blur-2xl group-hover:bg-brand-green/35 transition-all"></div>
+                  
+                  {/* Glowing Icon Pod */}
+                  <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-green/25 to-brand-green/10 border border-brand-green/40 flex items-center justify-center flex-shrink-0 text-brand-green shadow-[0_0_15px_rgba(67,184,73,0.3)] group-hover:scale-110 transition-transform">
                     <UserCheck className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">
-                      {t.hero.features.surdo}
+                  <div className="relative z-10 min-w-0">
+                    <h4 className="text-xs sm:text-sm font-extrabold text-white leading-tight group-hover:text-brand-green transition-colors truncate">
+                      {featureSurdo}
                     </h4>
-                    <p className="text-[11px] text-white/70">
+                    <p className="text-[11px] text-white/75 font-medium leading-tight mt-0.5">
                       {t.hero.features.surdoDesc}
                     </p>
                   </div>
                 </div>
 
                 {/* 2. Qulay transport */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center flex-shrink-0 text-sky-400">
+                <div className="group relative overflow-hidden flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#102B50]/80 via-[#0b1d36]/70 to-[#102B50]/50 backdrop-blur-xl border border-white/20 hover:border-sky-400/60 shadow-[0_8px_30px_rgb(0,0,0,0.35)] hover:shadow-[0_12px_36px_rgba(56,189,248,0.25)] transition-all duration-300 transform hover:-translate-y-1">
+                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-sky-500/20 rounded-full blur-2xl group-hover:bg-sky-500/35 transition-all"></div>
+                  
+                  <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500/25 to-blue-600/10 border border-sky-400/40 flex items-center justify-center flex-shrink-0 text-sky-400 shadow-[0_0_15px_rgba(56,189,248,0.3)] group-hover:scale-110 transition-transform">
                     <Bus className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">
-                      {t.hero.features.transport}
+                  <div className="relative z-10 min-w-0">
+                    <h4 className="text-xs sm:text-sm font-extrabold text-white leading-tight group-hover:text-sky-300 transition-colors truncate">
+                      {featureTransport}
                     </h4>
-                    <p className="text-[11px] text-white/70">
+                    <p className="text-[11px] text-white/75 font-medium leading-tight mt-0.5">
                       {t.hero.features.transportDesc}
                     </p>
                   </div>
                 </div>
 
                 {/* 3. Xavfsiz sayohat */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center flex-shrink-0 text-brand-green">
+                <div className="group relative overflow-hidden flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#102B50]/80 via-[#0b1d36]/70 to-[#102B50]/50 backdrop-blur-xl border border-white/20 hover:border-emerald-400/60 shadow-[0_8px_30px_rgb(0,0,0,0.35)] hover:shadow-[0_12px_36px_rgba(52,211,153,0.25)] transition-all duration-300 transform hover:-translate-y-1">
+                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-emerald-500/20 rounded-full blur-2xl group-hover:bg-emerald-500/35 transition-all"></div>
+                  
+                  <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-teal-600/10 border border-emerald-400/40 flex items-center justify-center flex-shrink-0 text-emerald-400 shadow-[0_0_15px_rgba(52,211,153,0.3)] group-hover:scale-110 transition-transform">
                     <ShieldCheck className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">
-                      {t.hero.features.safety}
+                  <div className="relative z-10 min-w-0">
+                    <h4 className="text-xs sm:text-sm font-extrabold text-white leading-tight group-hover:text-emerald-300 transition-colors truncate">
+                      {featureSafety}
                     </h4>
-                    <p className="text-[11px] text-white/70">
+                    <p className="text-[11px] text-white/75 font-medium leading-tight mt-0.5">
                       {t.hero.features.safetyDesc}
                     </p>
                   </div>
                 </div>
 
                 {/* 4. Inklyuziv xizmat */}
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 flex items-center justify-center flex-shrink-0 text-amber-300">
+                <div className="group relative overflow-hidden flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#102B50]/80 via-[#0b1d36]/70 to-[#102B50]/50 backdrop-blur-xl border border-white/20 hover:border-amber-400/60 shadow-[0_8px_30px_rgb(0,0,0,0.35)] hover:shadow-[0_12px_36px_rgba(251,191,36,0.25)] transition-all duration-300 transform hover:-translate-y-1">
+                  <div className="absolute -top-8 -right-8 w-20 h-20 bg-amber-500/20 rounded-full blur-2xl group-hover:bg-amber-500/35 transition-all"></div>
+                  
+                  <div className="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-500/25 to-yellow-600/10 border border-amber-400/40 flex items-center justify-center flex-shrink-0 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.3)] group-hover:scale-110 transition-transform">
                     <HeartHandshake className="w-5 h-5" />
                   </div>
-                  <div>
-                    <h4 className="text-xs sm:text-sm font-bold text-white leading-tight">
-                      {t.hero.features.inclusive}
+                  <div className="relative z-10 min-w-0">
+                    <h4 className="text-xs sm:text-sm font-extrabold text-white leading-tight group-hover:text-amber-300 transition-colors truncate">
+                      {featureInclusive}
                     </h4>
-                    <p className="text-[11px] text-white/70">
+                    <p className="text-[11px] text-white/75 font-medium leading-tight mt-0.5">
                       {t.hero.features.inclusiveDesc}
                     </p>
                   </div>

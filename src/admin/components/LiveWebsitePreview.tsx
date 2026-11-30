@@ -190,22 +190,30 @@ export const LiveWebsitePreview: React.FC<LiveWebsitePreviewProps> = ({
               </div>
             )}
 
-            {/* Bottom 4 Compact Benefits */}
-            <div className="relative z-10 pt-4 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
-              <div className="flex items-center gap-2">
-                <UserCheck className="w-3.5 h-3.5 text-brand-green shrink-0" />
+            {/* Bottom 4 Creative Benefits Cards */}
+            <div className="relative z-10 pt-4 grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">
+              <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15">
+                <div className="w-6 h-6 rounded-lg bg-emerald-500/20 text-brand-green flex items-center justify-center shrink-0">
+                  <UserCheck className="w-3.5 h-3.5" />
+                </div>
                 <span className="font-bold text-white truncate">{featureSurdo}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <Bus className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+              <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15">
+                <div className="w-6 h-6 rounded-lg bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0">
+                  <Bus className="w-3.5 h-3.5" />
+                </div>
                 <span className="font-bold text-white truncate">{featureTransport}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+              <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15">
+                <div className="w-6 h-6 rounded-lg bg-teal-500/20 text-teal-400 flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                </div>
                 <span className="font-bold text-white truncate">{featureSafety}</span>
               </div>
-              <div className="flex items-center gap-2">
-                <HeartHandshake className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+              <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-900/60 backdrop-blur-md border border-white/15">
+                <div className="w-6 h-6 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0">
+                  <HeartHandshake className="w-3.5 h-3.5" />
+                </div>
                 <span className="font-bold text-white truncate">{featureInclusive}</span>
               </div>
             </div>
