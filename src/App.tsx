@@ -32,10 +32,7 @@ const MainLayout: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white text-slate-800 font-sans selection:bg-brand-blue selection:text-white">
       
-      {/* Top Accessibility Bar */}
-      <AccessibilityBar />
-
-      {/* Sticky Main Navbar: transitions to frosted glass on scroll */}
+      {/* Sticky Main Navbar: seamlessly overlays hero at the top, transitions to frosted glass on scroll */}
       <div className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         currentPage === 'home' ? '-mb-20 sm:-mb-24' : ''
       }`}>

@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useBooking } from '../context/BookingContext';
+import { useAccessibility } from '../context/AccessibilityContext';
 import { PageId, Language } from '../types';
 import { 
   Home, 
@@ -12,7 +13,8 @@ import {
   ArrowRight, 
   Menu, 
   X,
-  ChevronDown
+  ChevronDown,
+  Eye
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -24,6 +26,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTransparent = false }) => {
   const { language, setLanguage, t } = useLanguage();
   const { openBooking } = useBooking();
+  const { highContrast, toggleHighContrast } = useAccessibility();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
       className={`w-full z-40 transition-all duration-300 ${
         isNavSolid
           ? 'bg-brand-navy/95 backdrop-blur-md text-white shadow-lg py-2'
-          : 'bg-gradient-to-b from-black/75 via-black/35 to-transparent text-white py-3'
+          : 'bg-gradient-to-b from-black/40 via-black/15 to-transparent text-white py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -130,9 +133,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
             })}
           </nav>
 
-          {/* Right Actions: Language Switcher & "Bron qilish" CTA Button */}
+          {/* Right Actions: Language Switcher, Accessibility & "Bron qilish" CTA Button */}
           <div className="hidden sm:flex items-center space-x-3">
             
+            {/* Quick High Contrast Toggle */}
+            <button
+              type="button"
+              onClick={toggleHighContrast}
+              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full border border-white/30 backdrop-blur-sm transition-all focus-visible:outline-white ${
+                highContrast ? 'bg-amber-400 text-slate-900 font-extrabold shadow-md' : 'bg-black/25 text-white hover:bg-black/45'
+              }`}
+              title={t.a11y.highContrast}
+              aria-label={t.a11y.highContrast}
+              aria-pressed={highContrast}
+            >
+              <Eye className="w-3.5 h-3.5 text-brand-green" />
+              <span className="hidden md:inline">{highContrast ? 'Oddiy' : 'Kontrast'}</span>
+            </button>
+
             {/* Language Selector Dropdown */}
             <div className="relative" ref={langRef}>
               <button
