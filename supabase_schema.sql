@@ -175,6 +175,14 @@ CREATE TABLE IF NOT EXISTS public.media (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+-- Homepage editable text overrides and image settings
+CREATE TABLE IF NOT EXISTS public.homepage_content (
+  id INTEGER PRIMARY KEY,
+  content TEXT NOT NULL DEFAULT '{}',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+INSERT INTO public.homepage_content (id, content) VALUES (1, '{}') ON CONFLICT (id) DO NOTHING;
+
 -- 7. Sign Language Videos Table
 CREATE TABLE IF NOT EXISTS public.sign_language_videos (
   id SERIAL PRIMARY KEY,

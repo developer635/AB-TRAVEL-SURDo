@@ -2,6 +2,8 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { useBooking } from '../context/BookingContext';
 import { useAccessibility } from '../context/AccessibilityContext';
+import { useHomepageContent } from '../hooks/useHomepageContent';
+import { defaultTeamMembers, TeamMember } from '../data/teamMembersData';
 import { 
   Users, 
   Heart, 
@@ -17,36 +19,12 @@ import {
 } from 'lucide-react';
 
 export const AboutPage: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { openBooking } = useBooking();
   const { openSignVideoModal } = useAccessibility();
-
-  const teamMembers = [
-    {
-      name: "Dilnoza Rahimova",
-      role: "Bosh surdo-tarjimon & Loyiha rahbari",
-      experience: "12 yillik tajriba",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
-    },
-    {
-      name: "Bobur Usmonov",
-      role: "Tarixiy obidalar bo'yicha surdo-gid",
-      experience: "8 yillik tajriba (Samarqand)",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
-    },
-    {
-      name: "Shahnoza Alimova",
-      role: "Inklyuziv logistika va xavfsizlik koordinatori",
-      experience: "7 yillik tajriba",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
-    },
-    {
-      name: "Farhod Karimov",
-      role: "To'siqsiz transport va transferlar boshlig'i",
-      experience: "10 yillik tajriba",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
-    }
-  ];
+  const homeContent = useHomepageContent();
+  const teamMembers: TeamMember[] = Array.isArray(homeContent.teamMembers) ? homeContent.teamMembers : defaultTeamMembers;
+  const teamCopy = homeContent[language]?.about || {};
 
   return (
     <div className="py-12 sm:py-16 bg-white min-h-screen">
@@ -147,18 +125,18 @@ export const AboutPage: React.FC = () => {
         <div className="bg-brand-navy rounded-3xl p-8 sm:p-12 text-white">
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-green">
-              Mutaxassislarimiz
+              {teamCopy.teamTag || t.about.teamTag}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black mt-1">
-              Malakali surdo-gidlar va yo'l boshlovchilar
+              {teamCopy.teamTitle || t.about.teamTitle}
             </h2>
             <p className="text-xs sm:text-sm text-white/75 mt-2">
-              Bizning barcha surdo-gidlarimiz maxsus xalqaro sertifikatga ega va imo-ishora tilida erkin muloqot qiladi.
+              {teamCopy.teamDescription || t.about.teamDescription}
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {teamMembers.map((member, i) => (
+            {teamMembers.map((member: TeamMember, i: number) => (
               <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center space-y-3">
                 <img
                   src={member.image}
@@ -167,9 +145,9 @@ export const AboutPage: React.FC = () => {
                 />
                 <div>
                   <h4 className="text-sm font-bold text-white">{member.name}</h4>
-                  <p className="text-[11px] text-brand-blue-light mt-0.5">{member.role}</p>
+                  <p className="text-[11px] text-brand-blue-light mt-0.5">{member.role?.[language]}</p>
                   <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-brand-green">
-                    {member.experience}
+                    {member.experience?.[language]}
                   </span>
                 </div>
               </div>

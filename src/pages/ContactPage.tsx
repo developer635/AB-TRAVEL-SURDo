@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useHomepageContent } from '../hooks/useHomepageContent';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { 
   MessageSquare, 
@@ -16,6 +17,7 @@ import {
 
 export const ContactPage: React.FC = () => {
   const { t, language } = useLanguage();
+  const homepageContent = useHomepageContent();
   const { openSignVideoModal } = useAccessibility();
 
   const [name, setName] = useState('');
@@ -342,7 +344,7 @@ export const ContactPage: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-brand-navy">{t.contact.addressTitle}</h3>
-                  <p className="text-xs text-slate-600">{t.contact.addressDesc}</p>
+                  <p className="text-xs text-slate-600">{homepageContent[language]?.contact?.addressDesc || t.contact.addressDesc}</p>
                 </div>
               </div>
 

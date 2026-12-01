@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { useHomepageContent } from '../hooks/useHomepageContent';
 import { useBooking } from '../context/BookingContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { PageId } from '../types';
@@ -16,7 +17,8 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const homepageContent = useHomepageContent();
   const { openBooking } = useBooking();
   const { toggleHighContrast, setFontSize, fontSize, openSignVideoModal } = useAccessibility();
 
@@ -110,7 +112,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div className="flex items-center gap-1.5 text-xs text-white/80 font-medium">
               <MapPin className="w-3.5 h-3.5 text-brand-green" />
-              <span>{t.footer.city}</span>
+              <span>{homepageContent[language]?.footer?.city || t.footer.city}</span>
             </div>
           </div>
 

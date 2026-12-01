@@ -138,8 +138,25 @@ export async function initDatabase() {
     } catch (e) {
       console.warn('Supabase init warning:', e.message);
     }
+
+    await pgPool.query(`
+      CREATE TABLE IF NOT EXISTS homepage_content (
+        id INTEGER PRIMARY KEY,
+        content TEXT NOT NULL DEFAULT '{}',
+        updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `);
+    await pgPool.query(`INSERT INTO homepage_content (id, content) VALUES (1, '{}') ON CONFLICT (id) DO NOTHING`);
   } else {
     // SQLite schema creation
+    sqliteDb.exec(`
+      CREATE TABLE IF NOT EXISTS homepage_content (
+        id INTEGER PRIMARY KEY,
+        content TEXT NOT NULL DEFAULT '{}',
+        updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+    sqliteDb.prepare(`INSERT OR IGNORE INTO homepage_content (id, content) VALUES (1, '{}')`).run();
     console.log('SQLite schema ready.');
   }
 }

@@ -20,11 +20,13 @@ import {
   Menu, 
   X,
   ShieldCheck,
-  Bell
+  Bell,
+  Home,
 } from 'lucide-react';
 
 export type AdminTab = 
   | 'dashboard' 
+  | 'home'
   | 'hero' 
   | 'tours' 
   | 'destinations' 
@@ -96,6 +98,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     {
       group: 'VEB-SAYT SAHIFALARI',
       items: [
+        { id: 'home' as AdminTab, label: 'Bosh sahifa', icon: Home },
         { id: 'hero' as AdminTab, label: 'Hero banner', icon: Sparkles },
         { id: 'tours' as AdminTab, label: 'Turpaketlar', icon: Compass },
         { id: 'destinations' as AdminTab, label: 'Yo‘nalishlar', icon: MapPin },
@@ -144,6 +147,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const getPageTitle = (tab: AdminTab): string => {
     switch (tab) {
       case 'dashboard': return 'Boshqaruv paneli';
+      case 'home': return 'Bosh sahifa matnlari';
       case 'hero': return 'Hero banner boshqaruvi';
       case 'tours': return 'Turpaketlar boshqaruvi';
       case 'destinations': return 'Yo‘nalishlar va shaharlar';

@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Hero } from '../components/Hero';
 import { toursData } from '../data/toursData';
 import { destinationsData } from '../data/destinationsData';
 import { useLanguage } from '../context/LanguageContext';
 import { useBooking } from '../context/BookingContext';
 import { PageId } from '../types';
+import { useHomepageContent } from '../hooks/useHomepageContent';
 import { 
   ArrowRight, 
   MapPin, 
@@ -17,17 +18,117 @@ import {
   Bus,
   Bed,
   ShieldCheck,
-  HandMetal
+  HandMetal,
+  Play
 } from 'lucide-react';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
 }
 
+interface GalleryMedia {
+  id: number;
+  original_name: string;
+  mime_type: string;
+  file_url: string;
+  file_category: 'image' | 'video';
+}
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const { t, language } = useLanguage();
   const { openBooking, openTourDetails } = useBooking();
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
+  const [galleryMedia, setGalleryMedia] = useState<GalleryMedia[]>([]);
+  const homeContent = useHomepageContent();
+  const [homeTours, setHomeTours] = useState(toursData);
+  const [homeDestinations, setHomeDestinations] = useState(destinationsData);
+  const [adminTestimonials, setAdminTestimonials] = useState<any[] | null>(null);
+
+  const pageText = {
+    bestTours: { ...t.bestTours, ...homeContent[language]?.bestTours },
+    whyUs: { ...t.whyUs, ...homeContent[language]?.whyUs },
+    popularDestinations: { ...t.popularDestinations, ...homeContent[language]?.popularDestinations },
+    howItWorks: { ...t.howItWorks, ...homeContent[language]?.howItWorks },
+    aboutHighlight: { ...t.aboutHighlight, ...homeContent[language]?.aboutHighlight },
+    testimonials: { ...t.testimonials, ...homeContent[language]?.testimonials },
+    ctaBanner: { ...t.ctaBanner, ...homeContent[language]?.ctaBanner },
+  };
+
+  useEffect(() => {
+    fetch('/api/tours')
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.tours)) {
+          setHomeTours(data.tours.map((tour: any) => ({
+            id: String(tour.id),
+            title: { uz: tour.title_uz, ru: tour.title_ru, en: tour.title_en },
+            category: { uz: tour.category_uz, ru: tour.category_ru, en: tour.category_en },
+            description: { uz: tour.description_uz, ru: tour.description_ru, en: tour.description_en },
+            duration: { uz: tour.duration_uz, ru: tour.duration_ru, en: tour.duration_en },
+            location: { uz: tour.location_uz, ru: tour.location_ru, en: tour.location_en },
+            price: Number(tour.price),
+            priceFormatted: { uz: tour.price_formatted_uz, ru: tour.price_formatted_ru, en: tour.price_formatted_en },
+            rating: Number(tour.rating),
+            reviewsCount: Number(tour.reviews_count),
+            image: tour.image,
+            badge: { uz: tour.badge_uz, ru: tour.badge_ru, en: tour.badge_en },
+            accessibilityFeatures: {
+              surdoGuide: tour.surdo_guide,
+              visualAlerts: tour.visual_alerts,
+              wheelchairAccessible: tour.wheelchair_accessible,
+              subtitlesAvailable: Boolean(tour.sign_video_url),
+              easyTransport: tour.easy_transport,
+            },
+            highlights: { uz: tour.highlights_uz || [], ru: tour.highlights_ru || [], en: tour.highlights_en || [] },
+            itinerary: tour.itinerary || [],
+            signLanguageVideoAvailable: Boolean(tour.sign_video_url),
+          })));
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/destinations')
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.destinations)) {
+          setHomeDestinations(data.destinations.map((destination: any) => ({
+            id: String(destination.id),
+            name: { uz: destination.name_uz, ru: destination.name_ru, en: destination.name_en },
+            region: { uz: destination.region_uz, ru: destination.region_ru, en: destination.region_en },
+            description: { uz: destination.description_uz, ru: destination.description_ru, en: destination.description_en },
+            image: destination.image,
+            accessibleSpotsCount: Number(destination.accessible_spots_count),
+            rating: Number(destination.rating),
+            highlights: { uz: destination.highlights_uz || [], ru: destination.highlights_ru || [], en: destination.highlights_en || [] },
+            badge: { uz: destination.badge_uz, ru: destination.badge_ru, en: destination.badge_en },
+          })));
+        }
+      })
+      .catch(() => {});
+
+    fetch('/api/testimonials')
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success && Array.isArray(data.testimonials)) {
+          setAdminTestimonials(data.testimonials);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    let isMounted = true;
+    fetch('/api/media/gallery')
+      .then((response) => response.json())
+      .then((data) => {
+        if (isMounted && data.success && Array.isArray(data.media)) {
+          setGalleryMedia(data.media);
+        }
+      })
+      .catch((error) => console.error('Galereya mediasini yuklashda xatolik:', error));
+
+    return () => { isMounted = false; };
+  }, []);
 
   const testimonials = [
     {
@@ -64,7 +165,18 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     }
   ];
 
-  const activeTestimonial = testimonials[currentTestimonialIndex];
+  const displayedTestimonials = adminTestimonials?.length
+    ? adminTestimonials.map((item) => ({
+        id: item.id,
+        quote: item[`quote_${language}`] || item.quote_uz || '',
+        author: item.author_name,
+        role: language === 'uz' ? 'Sayohatchi' : language === 'ru' ? 'Путешественник' : 'Traveler',
+        avatar: item.avatar_url,
+        rating: Number(item.rating) || 5,
+      }))
+    : testimonials;
+  const safeTestimonialIndex = currentTestimonialIndex % displayedTestimonials.length;
+  const activeTestimonial = displayedTestimonials[safeTestimonialIndex];
 
   return (
     <div className="space-y-0 bg-white">
@@ -81,10 +193,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
                 <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
-                <span>{t.bestTours.subBadge}</span>
+                <span>{pageText.bestTours.subBadge}</span>
               </div>
               <h2 id="best-tours-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy tracking-tight">
-                {t.bestTours.title}
+                {pageText.bestTours.title}
               </h2>
             </div>
 
@@ -92,14 +204,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('tours')}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blue-dark transition group"
             >
-              <span>{t.bestTours.viewAll}</span>
+              <span>{pageText.bestTours.viewAll}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
           {/* 3 Tour Cards Grid matching exact mockup layout */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-            {toursData.slice(0, 3).map((tour) => (
+            {homeTours.slice(0, 3).map((tour) => (
               <div 
                 key={tour.id}
                 className="group relative rounded-3xl overflow-hidden aspect-[16/11] sm:aspect-[4/3] bg-slate-900 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer"
@@ -174,11 +286,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               {/* Left Column: Heading and Subtitle */}
               <div className="lg:col-span-4 space-y-3">
                 <h3 id="why-us-heading" className="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight leading-tight">
-                  {t.whyUs.titleLine1} <br />
-                  {t.whyUs.titleLine2}
+                  {pageText.whyUs.titleLine1} <br />
+                  {pageText.whyUs.titleLine2}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 font-medium">
-                  {t.whyUs.subtitle}
+                  {pageText.whyUs.subtitle}
                 </p>
                 <div className="w-10 h-1 bg-brand-green rounded-full pt-0.5"></div>
               </div>
@@ -193,10 +305,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-brand-navy leading-tight">
-                      {t.whyUs.surdoTitle}
+                      {pageText.whyUs.surdoTitle}
                     </h4>
                     <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                      {t.whyUs.surdoDesc}
+                      {pageText.whyUs.surdoDesc}
                     </p>
                   </div>
                 </div>
@@ -208,10 +320,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-brand-navy leading-tight">
-                      {t.whyUs.transportTitle}
+                      {pageText.whyUs.transportTitle}
                     </h4>
                     <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                      {t.whyUs.transportDesc}
+                      {pageText.whyUs.transportDesc}
                     </p>
                   </div>
                 </div>
@@ -223,10 +335,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-brand-navy leading-tight">
-                      {t.whyUs.hotelTitle}
+                      {pageText.whyUs.hotelTitle}
                     </h4>
                     <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                      {t.whyUs.hotelDesc}
+                      {pageText.whyUs.hotelDesc}
                     </p>
                   </div>
                 </div>
@@ -238,10 +350,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </div>
                   <div>
                     <h4 className="text-sm font-bold text-brand-navy leading-tight">
-                      {t.whyUs.toursTitle}
+                      {pageText.whyUs.toursTitle}
                     </h4>
                     <p className="text-[11px] text-slate-500 mt-1 leading-snug">
-                      {t.whyUs.toursDesc}
+                      {pageText.whyUs.toursDesc}
                     </p>
                   </div>
                 </div>
@@ -262,10 +374,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
             <div>
               <div className="flex items-center gap-2 text-xs font-bold text-brand-blue uppercase tracking-wider mb-1">
                 <span className="w-5 h-0.5 bg-brand-blue rounded-full"></span>
-                <span>{t.popularDestinations.subBadge}</span>
+                <span>{pageText.popularDestinations.subBadge}</span>
               </div>
               <h2 id="destinations-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy tracking-tight">
-                {t.popularDestinations.title}
+                {pageText.popularDestinations.title}
               </h2>
             </div>
 
@@ -273,14 +385,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               onClick={() => onNavigate('destinations')}
               className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blue-dark transition group"
             >
-              <span>{t.popularDestinations.viewAll}</span>
+              <span>{pageText.popularDestinations.viewAll}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </div>
 
           {/* 4 Destination Cards in a row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            {destinationsData.map((dest) => (
+            {homeDestinations.map((dest) => (
               <div
                 key={dest.id}
                 onClick={() => onNavigate('tours')}
@@ -317,10 +429,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           <div className="text-left mb-10">
             <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
               <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
-              <span>{t.howItWorks.subBadge}</span>
+              <span>{pageText.howItWorks.subBadge}</span>
             </div>
             <h2 id="how-it-works-heading" className="text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
-              {t.howItWorks.title}
+              {pageText.howItWorks.title}
             </h2>
           </div>
 
@@ -340,7 +452,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
                 <h4 className="text-xs sm:text-sm font-bold text-brand-navy">
-                  {t.howItWorks.step1Title}
+                  {pageText.howItWorks.step1Title}
                 </h4>
               </div>
 
@@ -355,7 +467,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
                 <h4 className="text-xs sm:text-sm font-bold text-brand-navy">
-                  {t.howItWorks.step2Title}
+                  {pageText.howItWorks.step2Title}
                 </h4>
               </div>
 
@@ -370,7 +482,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                   </span>
                 </div>
                 <h4 className="text-xs sm:text-sm font-bold text-brand-navy">
-                  {t.howItWorks.step3Title}
+                  {pageText.howItWorks.step3Title}
                 </h4>
               </div>
 
@@ -382,7 +494,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 onClick={() => openBooking()}
                 className="flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0"
               >
-                <span>{t.howItWorks.ctaBtn}</span>
+                <span>{pageText.howItWorks.ctaBtn}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -403,7 +515,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               {/* Photo of traveler looking at ancient city with Uzbekistan flag */}
               <div className="relative rounded-3xl overflow-hidden aspect-[16/10] bg-slate-900 shadow-md">
                 <img
-                  src="/assets/about/traveler-flag.jpg"
+                  src={homeContent.assets?.aboutImageUrl || "/assets/about/traveler-flag.jpg"}
                   alt="Inklyuziv sayohatchi O'zbekistonda"
                   className="w-full h-full object-cover"
                 />
@@ -412,13 +524,13 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
                   <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
-                  <span>{t.aboutHighlight.subBadge}</span>
+                  <span>{pageText.aboutHighlight.subBadge}</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-brand-navy tracking-tight">
-                  {t.aboutHighlight.title}
+                  {pageText.aboutHighlight.title}
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-                  {t.aboutHighlight.description}
+                  {pageText.aboutHighlight.description}
                 </p>
 
                 <div className="pt-3">
@@ -426,7 +538,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                     onClick={() => onNavigate('about')}
                     className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blue-dark transition group"
                   >
-                    <span>{t.aboutHighlight.readMore}</span>
+                    <span>{pageText.aboutHighlight.readMore}</span>
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </button>
                 </div>
@@ -440,10 +552,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
                   <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
-                  <span>{t.testimonials.subBadge}</span>
+                  <span>{pageText.testimonials.subBadge}</span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-black text-brand-navy tracking-tight mb-6">
-                  {t.testimonials.title}
+                  {pageText.testimonials.title}
                 </h3>
 
                 {/* Testimonial Box */}
@@ -474,7 +586,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               {/* Carousel Controls: Arrows and Dots */}
               <div className="flex items-center justify-between pt-6 border-t border-slate-100">
                 <button
-                  onClick={() => setCurrentTestimonialIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1))}
+                  onClick={() => setCurrentTestimonialIndex((prev) => (prev - 1 + displayedTestimonials.length) % displayedTestimonials.length)}
                   className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:text-brand-blue hover:border-brand-blue transition"
                   aria-label="Oldingi fikr"
                 >
@@ -483,12 +595,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
                 {/* Pagination Dots */}
                 <div className="flex items-center gap-1.5">
-                  {testimonials.map((_, i) => (
+                  {displayedTestimonials.map((_, i) => (
                     <button
                       key={i}
                       onClick={() => setCurrentTestimonialIndex(i)}
                       className={`h-2 rounded-full transition-all ${
-                        currentTestimonialIndex === i ? 'w-5 bg-brand-blue' : 'w-2 bg-slate-300'
+                        safeTestimonialIndex === i ? 'w-5 bg-brand-blue' : 'w-2 bg-slate-300'
                       }`}
                       aria-label={`Fikr ${i + 1}`}
                     />
@@ -496,7 +608,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
 
                 <button
-                  onClick={() => setCurrentTestimonialIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1))}
+                  onClick={() => setCurrentTestimonialIndex((prev) => (prev + 1) % displayedTestimonials.length)}
                   className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:text-brand-blue hover:border-brand-blue transition"
                   aria-label="Keyingi fikr"
                 >
@@ -510,7 +622,56 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 7. BLUE CTA BANNER: KEYINGI SAYOHATINGIZNI BIZ BILAN BOSHLANG! */}
+      {/* 7. GALEREYA: ADMIN YUKLAGAN SAYOHAT FOTO VA VIDEOLARI */}
+      {galleryMedia.length > 0 && (
+        <section className="py-14 sm:py-20 bg-[#fbfcfd]" aria-labelledby="gallery-heading">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 sm:mb-10">
+              <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
+                <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
+                <span>{language === 'ru' ? 'Наши путешествия' : language === 'en' ? 'Our journeys' : 'Sayohatlarimiz'}</span>
+              </div>
+              <h2 id="gallery-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy tracking-tight">
+                {language === 'ru' ? 'Галерея' : language === 'en' ? 'Gallery' : 'Galereya'}
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
+              {galleryMedia.map((item) => {
+                const isVideo = item.file_category === 'video' || item.mime_type?.startsWith('video/');
+                return (
+                  <div key={item.id} className="group relative aspect-[4/3] rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-200 shadow-sm">
+                    {isVideo ? (
+                      <>
+                        <video
+                          src={item.file_url}
+                          className="w-full h-full object-cover"
+                          controls
+                          preload="metadata"
+                          aria-label={item.original_name}
+                        />
+                        <div className="absolute left-3 top-3 pointer-events-none inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-sm">
+                          <Play className="w-3 h-3 fill-current" />
+                          <span>{language === 'ru' ? 'Видео' : language === 'en' ? 'Video' : 'Video'}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <img
+                        src={item.file_url}
+                        alt={item.original_name}
+                        loading="lazy"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 8. BLUE CTA BANNER: KEYINGI SAYOHATINGIZNI BIZ BILAN BOSHLANG! */}
       <section className="py-6 sm:py-10 bg-white" aria-label="Tezkor bron qilish">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="relative rounded-3xl bg-brand-blue text-white px-6 sm:px-12 py-8 sm:py-10 overflow-hidden shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
@@ -529,7 +690,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
 
             <div className="relative z-10 text-center sm:text-left">
               <h3 className="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight">
-                {t.ctaBanner.title}
+                {pageText.ctaBanner.title}
               </h3>
             </div>
 
@@ -538,7 +699,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 onClick={() => openBooking()}
                 className="flex items-center gap-2 bg-white text-brand-navy hover:bg-slate-100 font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-md transition transform hover:scale-105 active:scale-100"
               >
-                <span>{t.ctaBanner.button}</span>
+                <span>{pageText.ctaBanner.button}</span>
                 <ArrowRight className="w-4 h-4 text-brand-blue" />
               </button>
             </div>

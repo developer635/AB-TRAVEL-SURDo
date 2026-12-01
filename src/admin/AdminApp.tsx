@@ -16,6 +16,7 @@ import { MessagesManagerPage } from './pages/MessagesManagerPage';
 import { ActivityLogsPage } from './pages/ActivityLogsPage';
 import { UsersManagerPage } from './pages/UsersManagerPage';
 import { SettingsManagerPage } from './pages/SettingsManagerPage';
+import { HomePageManagerPage } from './pages/HomePageManagerPage';
 
 interface AdminRootProps {
   onExitAdmin: () => void;
@@ -67,6 +68,7 @@ const AdminRootContent: React.FC<AdminRootProps> = ({ onExitAdmin }) => {
       onExitAdmin={onExitAdmin}
     >
       {currentTab === 'dashboard' && <DashboardPage onNavigateTab={setCurrentTab} />}
+      {currentTab === 'home' && <HomePageManagerPage />}
       {currentTab === 'hero' && <HeroManagerPage />}
       {currentTab === 'tours' && <ToursManagerPage />}
       {currentTab === 'destinations' && <DestinationsManagerPage />}

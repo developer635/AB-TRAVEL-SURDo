@@ -155,6 +155,9 @@ export const translations = {
     about: {
       badge: "Bizning missiyamiz",
       title: "Barcha uchun teng imkoniyatli turizm",
+      teamTag: "Mutaxassislarimiz",
+      teamTitle: "Malakali surdo-gidlar va yo'l boshlovchilar",
+      teamDescription: "Bizning barcha surdo-gidlarimiz maxsus xalqaro sertifikatga ega va imo-ishora tilida erkin muloqot qiladi.",
       p1: "AB Travel Surdo — O'zbekistonda eshitish va gapirishida nuqsoni bo'lgan insonlar, ularning oila a'zolari va barcha inklyuziv sayohat ixlosmandlari uchun maxsus tashkil etilgan innovatsion turistik loyihadir.",
       p2: "Biz sayohat qilish har bir insonning ajralmas huquqi ekaniga ishonamiz. Shuning uchun ham marshrutlarimiz ovozli tushuntirishlarga emas, yuksak darajadagi vizual tajriba, surdo-tarjima va to'siqsiz qulayliklarga tayanadi.",
       features: [
@@ -222,7 +225,7 @@ export const translations = {
       smsTitle: "SMS xabar yuborish",
       smsDesc: "To'g'ridan-to'g'ri telefon raqamingizdan matnli xabar",
       addressTitle: "Ofisimiz manzili",
-      addressDesc: "Toshkent, O'zbekiston",
+      addressDesc: "Xorazm, O'zbekiston",
       officeHours: "Ish vaqti: Dushanba - Shanba, 09:00 dan 19:00 gacha",
       formTitle: "Tezkor yozma xabar qoldiring",
       formSubtitle: "Ismingiz va savolingizni qoldiring, mutaxassisimiz tezda yozma javob qaytaradi.",
@@ -240,7 +243,7 @@ export const translations = {
       a11yText: "Ushbu sayt WCAG 2.1 AA xalqaro standartlariga muvofiq moslashtirilgan.",
       rights: "Barcha huquqlar himoyalangan.",
       noAudioNotice: "100% ovozsiz vizual xizmat kafolatlangan.",
-      city: "Toshkent, O'zbekiston",
+      city: "Xorazm, O'zbekiston",
       year: "2025",
     }
   },
@@ -400,6 +403,9 @@ export const translations = {
     about: {
       badge: "Наша миссия",
       title: "Туризм с равными возможностями для всех",
+      teamTag: "Наша команда",
+      teamTitle: "Квалифицированные сурдогиды и экскурсоводы",
+      teamDescription: "Наши сурдопереводчики имеют специальную подготовку и свободно общаются на жестовом языке.",
       p1: "AB Travel Surdo — инновационный туристический проект в Узбекистане для людей с нарушениями слуха и речи.",
       p2: "Мы убеждены, что путешествия — это неотъемлемое право каждого.",
       features: [
@@ -467,7 +473,7 @@ export const translations = {
       smsTitle: "SMS-сообщение",
       smsDesc: "Прямое текстовое сообщение с телефона",
       addressTitle: "Адрес офиса",
-      addressDesc: "Ташкент, Узбекистан",
+      addressDesc: "Хорезм, Узбекистан",
       officeHours: "Время работы: Пн - Сб с 09:00 до 19:00",
       formTitle: "Оставить письменное сообщение",
       formSubtitle: "Напишите ваш вопрос, и мы ответим вам текстом.",
@@ -485,7 +491,7 @@ export const translations = {
       a11yText: "Сайт адаптирован в соответствии со стандартами WCAG 2.1 AA.",
       rights: "Все права защищены.",
       noAudioNotice: "100% визуальный сервис без звуковых барьеров.",
-      city: "Ташкент, Узбекистан",
+      city: "Хорезм, Узбекистан",
       year: "2025",
     }
   },
@@ -645,6 +651,9 @@ export const translations = {
     about: {
       badge: "Our Mission",
       title: "Tourism with Equal Opportunities for Everyone",
+      teamTag: "Our Team",
+      teamTitle: "Qualified sign-language guides",
+      teamDescription: "Our sign-language guides have specialized training and communicate fluently in sign language.",
       p1: "AB Travel Surdo is Uzbekistan's premier inclusive travel initiative created specifically for deaf and hard-of-hearing travelers.",
       p2: "We believe that travel is everyone's birthright.",
       features: [
@@ -712,7 +721,7 @@ export const translations = {
       smsTitle: "Send an SMS",
       smsDesc: "Direct text message from your mobile phone",
       addressTitle: "Our Office Location",
-      addressDesc: "Tashkent, Uzbekistan",
+      addressDesc: "Khorezm, Uzbekistan",
       officeHours: "Office hours: Monday - Saturday, 09:00 to 19:00",
       formTitle: "Leave a quick text message",
       formSubtitle: "Send your inquiry and our team will get back to you via text shortly.",
@@ -730,7 +739,7 @@ export const translations = {
       a11yText: "This website adheres to WCAG 2.1 AA accessibility guidelines.",
       rights: "All rights reserved.",
       noAudioNotice: "100% visual service guarantee without audio barriers.",
-      city: "Tashkent, Uzbekistan",
+      city: "Khorezm, Uzbekistan",
       year: "2025",
     }
   }
