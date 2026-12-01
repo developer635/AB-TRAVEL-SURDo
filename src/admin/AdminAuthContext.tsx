@@ -73,7 +73,13 @@ export const AdminAuthProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ usernameOrEmail, password }),
       });
-      const data = await res.json();
+      const responseText = await res.text();
+      let data: any;
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error(`Server API JSON javob bermadi (HTTP ${res.status}). Vercel sozlamalari va Function Logs’ni tekshiring.`);
+      }
       if (data.success && data.user) {
         setUser(data.user);
         return { success: true };
