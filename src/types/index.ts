@@ -1,6 +1,6 @@
 export type Language = 'uz' | 'ru' | 'en';
 
-export type PageId = 'home' | 'tours' | 'destinations' | 'about' | 'contact';
+export type PageId = 'home' | 'tours' | 'destinations' | 'gallery' | 'about' | 'contact';
 
 export interface AccessibilitySettings {
   highContrast: boolean;

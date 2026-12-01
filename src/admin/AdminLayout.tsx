@@ -32,6 +32,7 @@ export type AdminTab =
   | 'destinations' 
   | 'services' 
   | 'media' 
+  | 'gallery'
   | 'sign-language' 
   | 'testimonials' 
   | 'bookings' 
@@ -108,6 +109,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     {
       group: 'KONTENT VA MEDIA',
       items: [
+        { id: 'gallery' as AdminTab, label: 'Galereya', icon: ImageIcon },
         { id: 'media' as AdminTab, label: 'Media kutubxonasi', icon: ImageIcon },
         { id: 'sign-language' as AdminTab, label: 'Imo-ishora videolari', icon: Video },
         { id: 'testimonials' as AdminTab, label: 'Mijozlar fikrlari', icon: MessageSquareQuote },
@@ -153,6 +155,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       case 'destinations': return 'Yo‘nalishlar va shaharlar';
       case 'services': return 'Inklyuziv xizmatlar';
       case 'media': return 'Media kutubxonasi';
+      case 'gallery': return 'Galereya boshqaruvi';
       case 'sign-language': return 'Imo-ishora tili videolari';
       case 'testimonials': return 'Sayohatchilar fikrlari';
       case 'bookings': return 'Bronlar va buyurtmalar';

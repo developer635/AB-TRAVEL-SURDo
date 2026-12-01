@@ -14,7 +14,8 @@ import {
   Menu, 
   X,
   ChevronDown,
-  Eye
+  Eye,
+  Images,
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -60,6 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
     { id: 'home', label: t.nav.home, icon: Home },
     { id: 'tours', label: t.nav.tours, icon: Compass },
     { id: 'destinations', label: t.nav.destinations, icon: MapPin },
+    { id: 'gallery', label: t.nav.gallery, icon: Images },
     { id: 'about', label: t.nav.about, icon: Users },
     { id: 'contact', label: t.nav.contact, icon: MessageSquare },
   ];

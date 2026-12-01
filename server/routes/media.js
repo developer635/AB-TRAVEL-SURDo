@@ -5,9 +5,10 @@ import fs from 'node:fs';
 import { db } from '../db.js';
 import { requireAuth, logActivity } from '../auth.js';
 import { UPLOAD_DIR } from '../uploads.js';
+import { ensureStorageBucket, hasRemoteStorage, storageBucket, supabaseStorage } from '../storage.js';
 
 // Multer storage
-const storage = multer.diskStorage({
+const storage = hasRemoteStorage ? multer.memoryStorage() : multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, UPLOAD_DIR);
   },
@@ -45,7 +46,7 @@ router.get('/gallery', async (req, res) => {
     const mediaList = await db.prepare(`
       SELECT id, original_name, mime_type, file_url, file_category
       FROM media
-      WHERE file_category IN ('image', 'video')
+      WHERE file_category = 'gallery'
       ORDER BY id DESC
     `).all();
     res.json({ success: true, media: mediaList });
@@ -82,8 +83,24 @@ router.post('/upload', requireAuth, upload.single('file'), async (req, res) => {
 
     const file = req.file;
     const isVideo = file.mimetype.startsWith('video');
-    const category = req.body.category || (isVideo ? 'video' : 'image');
-    const fileUrl = `/uploads/${file.filename}`;
+    const category = req.body.category === 'gallery' ? 'gallery' : (isVideo ? 'video' : 'image');
+    let filename;
+    let fileUrl;
+    if (hasRemoteStorage) {
+      await ensureStorageBucket();
+      const ext = path.extname(file.originalname).toLowerCase();
+      const baseName = path.basename(file.originalname, ext).replace(/[^a-zA-Z0-9_-]/g, '_') || 'media';
+      filename = `${category}/${Date.now()}-${Math.round(Math.random() * 1e9)}-${baseName}${ext}`;
+      const { error: uploadError } = await supabaseStorage.storage
+        .from(storageBucket)
+        .upload(filename, file.buffer, { contentType: file.mimetype, upsert: false });
+      if (uploadError) throw uploadError;
+      const { data } = supabaseStorage.storage.from(storageBucket).getPublicUrl(filename);
+      fileUrl = data.publicUrl;
+    } else {
+      filename = file.filename;
+      fileUrl = `/uploads/${file.filename}`;
+    }
 
     const stmt = db.prepare(`
       INSERT INTO media (filename, original_name, mime_type, file_size, file_url, file_category)
@@ -91,7 +108,7 @@ router.post('/upload', requireAuth, upload.single('file'), async (req, res) => {
     `);
 
     const result = await stmt.run(
-      file.filename,
+      filename,
       file.originalname,
       file.mimetype,
       file.size,
@@ -106,7 +123,7 @@ router.post('/upload', requireAuth, upload.single('file'), async (req, res) => {
       message: 'Fayl muvaffaqiyatli yuklandi!',
       file: {
         id: result.lastInsertRowid,
-        filename: file.filename,
+        filename,
         original_name: file.originalname,
         url: fileUrl,
         size: file.size,
@@ -128,12 +145,17 @@ router.delete('/:id', requireAuth, async (req, res) => {
     if (!item) return res.status(404).json({ success: false, error: 'Fayl topilmadi.' });
 
     // Remove file from disk
-    const diskPath = path.join(UPLOAD_DIR, item.filename);
-    if (fs.existsSync(diskPath)) {
-      try {
-        fs.unlinkSync(diskPath);
-      } catch (e) {
-        console.error('Could not remove file from disk:', e);
+    if (hasRemoteStorage && item.filename.includes('/')) {
+      const { error } = await supabaseStorage.storage.from(storageBucket).remove([item.filename]);
+      if (error) console.error('Could not remove file from Supabase Storage:', error);
+    } else {
+      const diskPath = path.join(UPLOAD_DIR, item.filename);
+      if (fs.existsSync(diskPath)) {
+        try {
+          fs.unlinkSync(diskPath);
+        } catch (e) {
+          console.error('Could not remove file from disk:', e);
+        }
       }
     }
 

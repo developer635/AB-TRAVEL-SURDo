@@ -17,6 +17,7 @@ import { ActivityLogsPage } from './pages/ActivityLogsPage';
 import { UsersManagerPage } from './pages/UsersManagerPage';
 import { SettingsManagerPage } from './pages/SettingsManagerPage';
 import { HomePageManagerPage } from './pages/HomePageManagerPage';
+import { GalleryManagerPage } from './pages/GalleryManagerPage';
 
 interface AdminRootProps {
   onExitAdmin: () => void;
@@ -74,6 +75,7 @@ const AdminRootContent: React.FC<AdminRootProps> = ({ onExitAdmin }) => {
       {currentTab === 'destinations' && <DestinationsManagerPage />}
       {currentTab === 'services' && <ServicesManagerPage />}
       {currentTab === 'media' && <MediaLibraryPage />}
+      {currentTab === 'gallery' && <GalleryManagerPage />}
       {currentTab === 'sign-language' && <SignLanguagePage />}
       {currentTab === 'testimonials' && <TestimonialsManagerPage />}
       {currentTab === 'bookings' && <BookingsManagerPage />}

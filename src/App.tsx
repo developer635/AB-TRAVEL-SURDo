@@ -10,6 +10,7 @@ import { ToursPage } from './pages/ToursPage';
 import { DestinationsPage } from './pages/DestinationsPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { GalleryPage } from './pages/GalleryPage';
 import { SignLanguageVideoModal } from './components/SignLanguageVideoModal';
 import { BookingModal } from './components/BookingModal';
 import { TourDetailsModal } from './components/TourDetailsModal';
@@ -48,6 +49,7 @@ const MainLayout: React.FC = () => {
         {currentPage === 'home' && <HomePage onNavigate={handleNavigate} />}
         {currentPage === 'tours' && <ToursPage />}
         {currentPage === 'destinations' && <DestinationsPage onNavigate={handleNavigate} />}
+        {currentPage === 'gallery' && <GalleryPage />}
         {currentPage === 'about' && <AboutPage />}
         {currentPage === 'contact' && <ContactPage />}
       </main>
