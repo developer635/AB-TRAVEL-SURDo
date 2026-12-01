@@ -2,8 +2,6 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import authRoutes from './routes/auth.js';
 import dashboardRoutes from './routes/dashboard.js';
@@ -18,9 +16,8 @@ import testimonialsRoutes from './routes/testimonials.js';
 import messagesRoutes from './routes/messages.js';
 import usersRoutes from './routes/users.js';
 import settingsRoutes from './routes/settings.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+import homepageRoutes from './routes/homepage.js';
+import { UPLOAD_DIR } from './uploads.js';
 
 const app = express();
 
@@ -34,8 +31,7 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(cookieParser());
 
 // Static uploads directory (if local)
-const uploadsDir = path.join(__dirname, '..', 'uploads');
-app.use('/uploads', express.static(uploadsDir));
+app.use('/uploads', express.static(UPLOAD_DIR));
 
 // Mount API routes
 app.use('/api/auth', authRoutes);
@@ -51,6 +47,7 @@ app.use('/api/testimonials', testimonialsRoutes);
 app.use('/api/messages', messagesRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/settings', settingsRoutes);
+app.use('/api/homepage', homepageRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

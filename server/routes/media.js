@@ -2,16 +2,9 @@ import express from 'express';
 import multer from 'multer';
 import path from 'node:path';
 import fs from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { db } from '../db.js';
 import { requireAuth, logActivity } from '../auth.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const UPLOAD_DIR = path.join(__dirname, '..', '..', 'uploads');
-
-// Ensure upload directory exists
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+import { UPLOAD_DIR } from '../uploads.js';
 
 // Multer storage
 const storage = multer.diskStorage({
@@ -45,6 +38,21 @@ const upload = multer({
 });
 
 const router = express.Router();
+
+// Public list used by the homepage gallery. Keep the admin library protected.
+router.get('/gallery', async (req, res) => {
+  try {
+    const mediaList = await db.prepare(`
+      SELECT id, original_name, mime_type, file_url, file_category
+      FROM media
+      WHERE file_category IN ('image', 'video')
+      ORDER BY id DESC
+    `).all();
+    res.json({ success: true, media: mediaList });
+  } catch (err) {
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
 
 // GET /api/media (protected)
 router.get('/', requireAuth, async (req, res) => {
