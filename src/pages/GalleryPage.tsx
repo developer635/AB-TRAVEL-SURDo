@@ -120,25 +120,24 @@ export const GalleryPage: React.FC = () => {
             <p className="mt-4 text-sm font-semibold text-slate-600">{copy.empty}</p>
           </div>
         ) : (
-          <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
-            {visibleItems.map((item, index) => {
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+            {visibleItems.map((item) => {
               const video = isVideo(item);
-              const imageShape = index % 7 === 3 ? 'aspect-[3/4]' : index % 5 === 2 ? 'aspect-square' : 'aspect-[4/3]';
               return (
-                <article key={item.id} className="group relative mb-4 break-inside-avoid overflow-hidden rounded-2xl bg-slate-200 shadow-sm ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-xl">
+                <article key={item.id} className="group relative min-w-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-xl">
                   {video ? (
-                    <div className="relative">
-                      <video src={item.file_url} controls preload="metadata" className="block h-auto max-h-[32rem] w-full bg-black" aria-label={item.original_name} />
+                    <div className="relative aspect-[4/3] overflow-hidden bg-black">
+                      <video src={item.file_url} controls preload="metadata" className="h-full w-full object-cover" aria-label={item.original_name} />
                       <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur"><Play className="h-3 w-3 fill-current" />{copy.videos}</span>
                     </div>
                   ) : (
-                    <button type="button" onClick={() => setActiveImage(item)} className={`relative block w-full overflow-hidden ${imageShape}`} aria-label={language === 'en' ? `View ${item.original_name}` : `Rasmni ochish: ${item.original_name}`}>
+                    <button type="button" onClick={() => setActiveImage(item)} className="relative block aspect-[4/3] w-full overflow-hidden" aria-label={language === 'en' ? `View ${item.original_name}` : `Rasmni ochish: ${item.original_name}`}>
                       <img src={item.file_url} alt={item.original_name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]" />
                       <span className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
                       <span className="absolute inset-x-0 bottom-0 truncate px-4 pb-4 pt-8 text-left text-xs font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">{item.original_name}</span>
                     </button>
                   )}
-                  {video && <div className="truncate px-3.5 py-3 text-xs font-semibold text-slate-700" title={item.original_name}>{item.original_name}</div>}
+                  <div className="h-10 truncate px-3.5 py-3 text-xs font-semibold text-slate-700" title={item.original_name}>{item.original_name}</div>
                 </article>
               );
             })}
