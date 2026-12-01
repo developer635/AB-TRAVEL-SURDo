@@ -124,8 +124,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         {/* Bottom Row: Copyright + Accessibility Controls & Help */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center sm:justify-start">
             <span>© {new Date().getFullYear()} AB Travel Surdo. {t.footer.rights}</span>
+            <span>•</span>
+            <span className="inline-flex items-center gap-1">
+              <span>{language === 'ru' ? 'Разработчик:' : language === 'en' ? 'Developer:' : 'Dasturchi:'}</span>
+              <a
+                href="https://t.me/Hikmatdev"
+                target="_blank"
+                rel="noreferrer"
+                className="font-semibold text-white/80 hover:text-brand-green transition"
+                aria-label={language === 'ru' ? 'Разработчик в Telegram: @Hikmatdev' : language === 'en' ? 'Developer on Telegram: @Hikmatdev' : 'Dasturchining Telegram sahifasi: @Hikmatdev'}
+              >
+                @Hikmatdev
+              </a>
+            </span>
             <span>•</span>
             <a 
               href="/admin" 
