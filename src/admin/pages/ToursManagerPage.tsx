@@ -17,6 +17,7 @@ import {
   Accessibility,
   Languages
 } from 'lucide-react';
+import { ImageUploadField } from '../components/ImageUploadField';
 
 export const ToursManagerPage: React.FC = () => {
   const [tours, setTours] = useState<any[]>([]);
@@ -586,15 +587,11 @@ export const ToursManagerPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 mb-1">Rasm URL manzili</label>
-                    <input
-                      type="text"
-                      value={editingTour.image || ''}
-                      onChange={(e) => setEditingTour({ ...editingTour, image: e.target.value })}
-                      className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono"
-                    />
-                  </div>
+                  <ImageUploadField
+                    label="Tur rasmi (URL yoki kompyuterdan yuklash)"
+                    value={editingTour.image || ''}
+                    onChange={(url) => setEditingTour({ ...editingTour, image: url })}
+                  />
 
                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
                     <div className="text-xs font-bold text-slate-700 mb-1 uppercase tracking-wide">

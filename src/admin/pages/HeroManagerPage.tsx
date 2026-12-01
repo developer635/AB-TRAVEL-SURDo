@@ -17,6 +17,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { LiveWebsitePreview } from '../components/LiveWebsitePreview';
+import { ImageUploadField } from '../components/ImageUploadField';
 
 export const HeroManagerPage: React.FC = () => {
   const [heroData, setHeroData] = useState<any>(null);
@@ -421,18 +422,11 @@ export const HeroManagerPage: React.FC = () => {
                 </button>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Fon rasmi URL manzili
-                </label>
-                <input
-                  type="text"
-                  value={heroData.background_image_url || ''}
-                  onChange={(e) => handleChange('background_image_url', e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-mono"
-                  placeholder="/assets/hero-bg.jpg"
-                />
-              </div>
+              <ImageUploadField
+                label="Fon rasmi (URL yoki kompyuterdan yuklash)"
+                value={heroData.background_image_url || ''}
+                onChange={(url) => handleChange('background_image_url', url)}
+              />
 
               {heroData.background_type === 'video' && (
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">

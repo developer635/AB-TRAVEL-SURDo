@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MapPin, Plus, Search, Edit, Trash2, CheckCircle2, X } from 'lucide-react';
+import { ImageUploadField } from '../components/ImageUploadField';
 
 export const DestinationsManagerPage: React.FC = () => {
   const [destinations, setDestinations] = useState<any[]>([]);
@@ -282,15 +283,11 @@ export const DestinationsManagerPage: React.FC = () => {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Rasm URL manzili</label>
-                <input
-                  type="text"
-                  value={editingItem.image || ''}
-                  onChange={(e) => setEditingItem({ ...editingItem, image: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono"
-                />
-              </div>
+              <ImageUploadField
+                label="Maskan rasmi (URL yoki kompyuterdan yuklash)"
+                value={editingItem.image || ''}
+                onChange={(url) => setEditingItem({ ...editingItem, image: url })}
+              />
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Tavsif (UZ)</label>

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MessageSquareQuote, Plus, Edit, Trash2, CheckCircle2, Star, X } from 'lucide-react';
+import { ImageUploadField } from '../components/ImageUploadField';
 
 export const TestimonialsManagerPage: React.FC = () => {
   const [items, setItems] = useState<any[]>([]);
@@ -196,15 +197,12 @@ export const TestimonialsManagerPage: React.FC = () => {
                 />
               </div>
 
-              <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Avatar foto URL</label>
-                <input
-                  type="text"
-                  value={editingItem.avatar_url || ''}
-                  onChange={(e) => setEditingItem({ ...editingItem, avatar_url: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono"
-                />
-              </div>
+              <ImageUploadField
+                label="Avatar rasmi (URL yoki kompyuterdan yuklash)"
+                value={editingItem.avatar_url || ''}
+                onChange={(url) => setEditingItem({ ...editingItem, avatar_url: url })}
+                preview={false}
+              />
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">Fikr matni (UZ)</label>

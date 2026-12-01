@@ -3,6 +3,7 @@ import { CheckCircle2, Home, Save } from 'lucide-react';
 import { translations } from '../../i18n/translations';
 import { Language } from '../../types';
 import { defaultTeamMembers, TeamMember } from '../../data/teamMembersData';
+import { ImageUploadField } from '../components/ImageUploadField';
 
 type HomeContent = Record<string, any>;
 
@@ -166,14 +167,11 @@ export const HomePageManagerPage: React.FC = () => {
         })}
         <section className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-3">
           <h2 className="font-extrabold text-sm text-slate-800">“Biz haqimizda” rasmi</h2>
-          <p className="text-[11px] text-slate-500">Media kutubxonasidan yuklangan rasm URL manzilini kiriting.</p>
-          <input
+          <ImageUploadField
+            label="Rasm URL manzili yoki kompyuterdan rasm yuklash"
             value={content.assets?.aboutImageUrl ?? ''}
-            onChange={(event) => setContent((current) => ({ ...current, assets: { ...current.assets, aboutImageUrl: event.target.value } }))}
-            placeholder="/uploads/rasm.jpg"
-            className="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-mono focus:border-brand-blue focus:outline-none"
+            onChange={(url) => setContent((current) => ({ ...current, assets: { ...current.assets, aboutImageUrl: url } }))}
           />
-          {content.assets?.aboutImageUrl && <img src={content.assets.aboutImageUrl} alt="Bosh sahifadagi Biz haqimizda rasmi" className="w-full max-h-56 object-cover rounded-xl" />}
         </section>
         <section className="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm space-y-4 xl:col-span-2">
           <div className="flex items-center justify-between gap-3">
@@ -191,7 +189,12 @@ export const HomePageManagerPage: React.FC = () => {
                   <button type="button" onClick={() => setContent((current) => ({ ...current, teamMembers: current.teamMembers.filter((_: TeamMember, i: number) => i !== index) }))} className="text-[11px] font-bold text-red-600 hover:underline">O‘chirish</button>
                 </div>
                 <input value={member.name} onChange={(event) => updateTeamMember(index, { name: event.target.value })} placeholder="Ism familiya" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
-                <input value={member.image} onChange={(event) => updateTeamMember(index, { image: event.target.value })} placeholder="Rasm URL (Media kutubxonasidan)" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono" />
+                <ImageUploadField
+                  label="Gid rasmi"
+                  value={member.image}
+                  onChange={(url) => updateTeamMember(index, { image: url })}
+                  preview={false}
+                />
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input value={member.role?.[language] || ''} onChange={(event) => updateTeamTranslation(index, 'role', event.target.value)} placeholder="Lavozimi" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
                   <input value={member.experience?.[language] || ''} onChange={(event) => updateTeamTranslation(index, 'experience', event.target.value)} placeholder="Tajriba" className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" />
