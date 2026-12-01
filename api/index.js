@@ -3,10 +3,17 @@ let initializationPromise = null;
 let appPromise = null;
 
 export default async function handler(req, res) {
-  if (!process.env.DATABASE_URL) {
+  const hasDatabaseUrl = Boolean(
+    process.env.POSTGRES_URL
+    || process.env.POSTGRES_PRISMA_URL
+    || process.env.DATABASE_URL
+    || process.env.POSTGRES_URL_NON_POOLING
+    || (process.env.POSTGRES_POOLER_HOST && process.env.POSTGRES_PASSWORD && process.env.POSTGRES_DATABASE)
+  );
+  if (!hasDatabaseUrl) {
     return res.status(503).json({
       success: false,
-      error: 'Vercel sozlamalarida DATABASE_URL yo‘q. Supabase PostgreSQL ulanish manzilini Environment Variables bo‘limiga qo‘shing.',
+      error: 'Vercel sozlamalarida PostgreSQL ulanish manzili topilmadi. POSTGRES_URL yoki DATABASE_URL ni tekshiring.',
     });
   }
 
