@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Hero } from '../components/Hero';
-import { toursData } from '../data/toursData';
-import { destinationsData } from '../data/destinationsData';
 import { useLanguage } from '../context/LanguageContext';
 import { useBooking } from '../context/BookingContext';
-import { PageId } from '../types';
+import { Destination, PageId, Tour } from '../types';
 import { useHomepageContent } from '../hooks/useHomepageContent';
+import { mapApiDestination, mapApiTour } from '../utils/apiMappers';
 import { 
   ArrowRight, 
   MapPin, 
@@ -40,9 +39,9 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
   const [currentTestimonialIndex, setCurrentTestimonialIndex] = useState(0);
   const [galleryMedia, setGalleryMedia] = useState<GalleryMedia[]>([]);
   const homeContent = useHomepageContent();
-  const [homeTours, setHomeTours] = useState(toursData);
-  const [homeDestinations, setHomeDestinations] = useState(destinationsData);
-  const [adminTestimonials, setAdminTestimonials] = useState<any[] | null>(null);
+  const [homeTours, setHomeTours] = useState<Tour[]>([]);
+  const [homeDestinations, setHomeDestinations] = useState<Destination[]>([]);
+  const [adminTestimonials, setAdminTestimonials] = useState<any[]>([]);
 
   const pageText = {
     bestTours: { ...t.bestTours, ...homeContent[language]?.bestTours },
@@ -59,52 +58,23 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       .then((response) => response.json())
       .then((data) => {
         if (data.success && Array.isArray(data.tours)) {
-          setHomeTours(data.tours.map((tour: any) => ({
-            id: String(tour.id),
-            title: { uz: tour.title_uz, ru: tour.title_ru, en: tour.title_en },
-            category: { uz: tour.category_uz, ru: tour.category_ru, en: tour.category_en },
-            description: { uz: tour.description_uz, ru: tour.description_ru, en: tour.description_en },
-            duration: { uz: tour.duration_uz, ru: tour.duration_ru, en: tour.duration_en },
-            location: { uz: tour.location_uz, ru: tour.location_ru, en: tour.location_en },
-            price: Number(tour.price),
-            priceFormatted: { uz: tour.price_formatted_uz, ru: tour.price_formatted_ru, en: tour.price_formatted_en },
-            rating: Number(tour.rating),
-            reviewsCount: Number(tour.reviews_count),
-            image: tour.image,
-            badge: { uz: tour.badge_uz, ru: tour.badge_ru, en: tour.badge_en },
-            accessibilityFeatures: {
-              surdoGuide: tour.surdo_guide,
-              visualAlerts: tour.visual_alerts,
-              wheelchairAccessible: tour.wheelchair_accessible,
-              subtitlesAvailable: Boolean(tour.sign_video_url),
-              easyTransport: tour.easy_transport,
-            },
-            highlights: { uz: tour.highlights_uz || [], ru: tour.highlights_ru || [], en: tour.highlights_en || [] },
-            itinerary: tour.itinerary || [],
-            signLanguageVideoAvailable: Boolean(tour.sign_video_url),
-          })));
+          setHomeTours(data.tours.map(mapApiTour));
+        } else {
+          setHomeTours([]);
         }
       })
-      .catch(() => {});
+      .catch(() => setHomeTours([]));
 
     fetch('/api/destinations')
       .then((response) => response.json())
       .then((data) => {
         if (data.success && Array.isArray(data.destinations)) {
-          setHomeDestinations(data.destinations.map((destination: any) => ({
-            id: String(destination.id),
-            name: { uz: destination.name_uz, ru: destination.name_ru, en: destination.name_en },
-            region: { uz: destination.region_uz, ru: destination.region_ru, en: destination.region_en },
-            description: { uz: destination.description_uz, ru: destination.description_ru, en: destination.description_en },
-            image: destination.image,
-            accessibleSpotsCount: Number(destination.accessible_spots_count),
-            rating: Number(destination.rating),
-            highlights: { uz: destination.highlights_uz || [], ru: destination.highlights_ru || [], en: destination.highlights_en || [] },
-            badge: { uz: destination.badge_uz, ru: destination.badge_ru, en: destination.badge_en },
-          })));
+          setHomeDestinations(data.destinations.map(mapApiDestination));
+        } else {
+          setHomeDestinations([]);
         }
       })
-      .catch(() => {});
+      .catch(() => setHomeDestinations([]));
 
     fetch('/api/testimonials')
       .then((response) => response.json())
@@ -113,7 +83,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           setAdminTestimonials(data.testimonials);
         }
       })
-      .catch(() => {});
+    .catch(() => setAdminTestimonials([]));
   }, []);
 
   useEffect(() => {
@@ -130,52 +100,17 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
     return () => { isMounted = false; };
   }, []);
 
-  const testimonials = [
-    {
-      id: 1,
-      quote: t.testimonials.quote,
-      author: t.testimonials.author,
-      role: language === 'uz' ? 'Sayohatchi' : language === 'ru' ? 'Путешественник' : 'Traveler',
-      avatar: "/assets/about/dilnoza-avatar.jpg",
-      rating: 5,
-    },
-    {
-      id: 2,
-      quote: language === 'uz' 
-        ? "Samarqand Registonida surdo-gid bilan sayohat qilish shunchaki ajoyib bo'ldi. Barcha do'stlarimga tavsiya qilaman!" 
-        : language === 'ru'
-        ? "Экскурсия с сурдогидом по Регистану была великолепной. Огромное спасибо за заботу и комфорт!"
-        : "Touring Registan with a licensed sign interpreter was an unforgettable experience. Highly recommended!",
-      author: language === 'uz' ? "Jasur Alimov" : language === 'ru' ? "Жасур Алимов" : "Jasur Alimov",
-      role: language === 'uz' ? 'Sayohatchi' : language === 'ru' ? 'Путешественник' : 'Traveler',
-      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80",
-      rating: 5,
-    },
-    {
-      id: 3,
-      quote: language === 'uz'
-        ? "Buxoroning qadimiy ko'chalari va Labi Hovuzda ovozsiz, sokin dam olish men uchun eng yaxshi xotira bo'lib qoldi."
-        : language === 'ru'
-        ? "Уютные улочки Бухары и Ляби-Хауз без лишнего шума и звонков. Всё продумано до мелочей!"
-        : "Bukhara was completely barrier-free and peaceful. The visual support made our vacation effortless.",
-      author: language === 'uz' ? "Nilufar Karimova" : language === 'ru' ? "Нилуфар Каримова" : "Nilufar Karimova",
-      role: language === 'uz' ? 'Sayohatchi' : language === 'ru' ? 'Путешественник' : 'Traveler',
-      avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=300&q=80",
-      rating: 5,
-    }
-  ];
-
-  const displayedTestimonials = adminTestimonials?.length
-    ? adminTestimonials.map((item) => ({
+  const displayedTestimonials = adminTestimonials.map((item) => ({
         id: item.id,
         quote: item[`quote_${language}`] || item.quote_uz || '',
         author: item.author_name,
         role: language === 'uz' ? 'Sayohatchi' : language === 'ru' ? 'Путешественник' : 'Traveler',
         avatar: item.avatar_url,
         rating: Number(item.rating) || 5,
-      }))
-    : testimonials;
-  const safeTestimonialIndex = currentTestimonialIndex % displayedTestimonials.length;
+      }));
+  const safeTestimonialIndex = displayedTestimonials.length
+    ? currentTestimonialIndex % displayedTestimonials.length
+    : 0;
   const activeTestimonial = displayedTestimonials[safeTestimonialIndex];
 
   return (
@@ -264,6 +199,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
               </div>
             ))}
+            {homeTours.length === 0 && (
+              <p className="md:col-span-3 rounded-2xl border border-dashed border-slate-300 px-5 py-10 text-center text-sm text-slate-500">
+                {language === 'ru' ? 'Пока нет доступных туров.' : language === 'en' ? 'No tours are available yet.' : 'Hozircha turpaketlar mavjud emas.'}
+              </p>
+            )}
           </div>
 
         </div>
@@ -272,7 +212,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* 3. NEGA AB TRAVEL SURDO? (WHY AB TRAVEL SURDO?) */}
       <section className="py-8 sm:py-12 bg-white" aria-labelledby="why-us-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl bg-[#f4f7fb] p-8 sm:p-12 overflow-hidden border border-slate-100 shadow-sm">
+        <div className="relative rounded-3xl bg-[#f4f7fb] p-5 sm:p-8 lg:p-12 overflow-hidden border border-slate-100 shadow-sm">
             
             {/* Outline skyline watermark in background */}
             <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 pointer-events-none flex items-center justify-end pr-8">
@@ -296,7 +236,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
               </div>
 
               {/* Right Column: 4 Features */}
-              <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+              <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6">
                 
                 {/* 1. Surdo-gidlar */}
                 <div className="flex flex-col items-start space-y-2">
@@ -391,7 +331,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
           </div>
 
           {/* 4 Destination Cards in a row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 min-[420px]:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
             {homeDestinations.map((dest) => (
               <div
                 key={dest.id}
@@ -417,6 +357,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </div>
               </div>
             ))}
+            {homeDestinations.length === 0 && (
+              <p className="min-[420px]:col-span-2 md:col-span-4 rounded-2xl border border-dashed border-slate-300 px-5 py-10 text-center text-sm text-slate-500">
+                {language === 'ru' ? 'Пока нет доступных направлений.' : language === 'en' ? 'No destinations are available yet.' : 'Hozircha yo‘nalishlar mavjud emas.'}
+              </p>
+            )}
           </div>
 
         </div>
@@ -559,32 +504,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 </h3>
 
                 {/* Testimonial Box */}
-                <div className="p-6 rounded-2xl bg-brand-light-bg border border-slate-100 flex items-start gap-4">
-                  <img
-                    src={activeTestimonial.avatar}
-                    alt={activeTestimonial.author}
-                    className="w-14 h-14 rounded-full object-cover object-top border-2 border-white shadow flex-shrink-0"
-                  />
-                  <div className="space-y-2">
-                    <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
-                      "{activeTestimonial.quote}"
-                    </p>
-                    <div>
-                      <h4 className="text-xs sm:text-sm font-bold text-brand-navy">
-                        {activeTestimonial.author}
-                      </h4>
-                      <div className="flex items-center gap-1 text-amber-400 mt-0.5">
-                        {[...Array(activeTestimonial.rating)].map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                        ))}
+                {activeTestimonial ? (
+                  <div className="p-4 sm:p-6 rounded-2xl bg-brand-light-bg border border-slate-100 flex items-start gap-4">
+                    {activeTestimonial.avatar && (
+                      <img
+                        src={activeTestimonial.avatar}
+                        alt={activeTestimonial.author}
+                        className="w-14 h-14 rounded-full object-cover object-top border-2 border-white shadow flex-shrink-0"
+                      />
+                    )}
+                    <div className="space-y-2">
+                      <p className="text-xs sm:text-sm text-slate-700 italic leading-relaxed">"{activeTestimonial.quote}"</p>
+                      <div>
+                        <h4 className="text-xs sm:text-sm font-bold text-brand-navy">{activeTestimonial.author}</h4>
+                        <div className="flex items-center gap-1 text-amber-400 mt-0.5">
+                          {[...Array(activeTestimonial.rating)].map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <p className="rounded-2xl border border-dashed border-slate-300 px-5 py-10 text-center text-sm text-slate-500">
+                    {language === 'ru' ? 'Пока нет отзывов.' : language === 'en' ? 'No reviews are available yet.' : 'Hozircha mijozlar fikri yo‘q.'}
+                  </p>
+                )}
               </div>
 
               {/* Carousel Controls: Arrows and Dots */}
-              <div className="flex items-center justify-between pt-6 border-t border-slate-100">
+              {displayedTestimonials.length > 0 && <div className="flex items-center justify-between pt-6 border-t border-slate-100">
                 <button
                   onClick={() => setCurrentTestimonialIndex((prev) => (prev - 1 + displayedTestimonials.length) % displayedTestimonials.length)}
                   className="w-9 h-9 rounded-full border border-slate-200 flex items-center justify-center text-slate-600 hover:text-brand-blue hover:border-brand-blue transition"
@@ -614,7 +561,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
-              </div>
+              </div>}
 
             </div>
 
@@ -674,7 +621,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {/* 8. BLUE CTA BANNER: KEYINGI SAYOHATINGIZNI BIZ BILAN BOSHLANG! */}
       <section className="py-6 sm:py-10 bg-white" aria-label="Tezkor bron qilish">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative rounded-3xl bg-brand-blue text-white px-6 sm:px-12 py-8 sm:py-10 overflow-hidden shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div className="relative rounded-3xl bg-brand-blue text-white px-5 sm:px-8 lg:px-12 py-7 sm:py-10 overflow-hidden shadow-lg flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
             
             {/* Globe watermark on left */}
             <div className="absolute -left-10 -bottom-10 w-44 h-44 opacity-15 pointer-events-none">

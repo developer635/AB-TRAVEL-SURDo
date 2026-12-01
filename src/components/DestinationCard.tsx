@@ -48,7 +48,7 @@ export const DestinationCard: React.FC<DestinationCardProps> = ({ destination, o
       </div>
 
       {/* Card Content */}
-      <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
+      <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-4">
         <div>
           <p className="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
             {destination.description[language]}

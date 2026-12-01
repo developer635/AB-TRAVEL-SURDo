@@ -81,11 +81,11 @@ export const TourCard: React.FC<TourCardProps> = ({ tour }) => {
       </div>
 
       {/* Card Body */}
-      <div className="p-6 flex flex-col flex-1 justify-between space-y-4">
+      <div className="p-4 sm:p-6 flex flex-col flex-1 justify-between space-y-4">
         
         <div>
           {/* Location & Category */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-brand-blue mb-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-semibold text-brand-blue mb-1.5">
             <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
             <span>{tour.location[language]}</span>
             <span className="text-slate-300">•</span>

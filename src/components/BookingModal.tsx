@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useBooking } from '../context/BookingContext';
 import { useLanguage } from '../context/LanguageContext';
-import { toursData } from '../data/toursData';
+import { Tour } from '../types';
+import { mapApiTour } from '../utils/apiMappers';
 import { 
   X, 
   Calendar, 
@@ -21,6 +22,7 @@ import {
 export const BookingModal: React.FC = () => {
   const { isBookingOpen, closeBooking, selectedTour } = useBooking();
   const { t, language } = useLanguage();
+  const [tours, setTours] = useState<Tour[]>([]);
 
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [tourId, setTourId] = useState<string>('');
@@ -40,12 +42,23 @@ export const BookingModal: React.FC = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   useEffect(() => {
-    if (selectedTour) {
-      setTourId(selectedTour.id);
-    } else if (toursData.length > 0 && !tourId) {
-      setTourId(toursData[0].id);
-    }
+    fetch('/api/tours')
+      .then((response) => response.json())
+      .then((data) => {
+        const availableTours = data.success && Array.isArray(data.tours) ? data.tours.map(mapApiTour) : [];
+        setTours(availableTours);
+        setTourId((current) => availableTours.some((tour: Tour) => tour.id === current)
+          ? current
+          : (selectedTour && availableTours.some((tour: Tour) => tour.id === selectedTour.id) ? selectedTour.id : availableTours[0]?.id || ''));
+      })
+      .catch(() => setTours([]));
   }, [selectedTour]);
+
+  useEffect(() => {
+    if (selectedTour) {
+      setTourId(tours.some((tour) => tour.id === selectedTour.id) ? selectedTour.id : '');
+    }
+  }, [selectedTour, tours]);
 
   // Set default date to 1 week from now
   useEffect(() => {
@@ -69,7 +82,7 @@ export const BookingModal: React.FC = () => {
 
   if (!isBookingOpen) return null;
 
-  const activeTourObj = toursData.find(t => t.id === tourId) || toursData[0];
+  const activeTourObj = tours.find((tour) => tour.id === tourId);
 
   const validateStep1 = () => {
     const errs: Record<string, string> = {};
@@ -107,7 +120,7 @@ export const BookingModal: React.FC = () => {
     }
 
     try {
-      const selectedTourObj = toursData.find(t => t.id === tourId);
+      const selectedTourObj = tours.find(t => t.id === tourId);
       const res = await fetch('/api/bookings', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -222,7 +235,7 @@ export const BookingModal: React.FC = () => {
                   {t.booking.selectTour} *
                 </label>
                 <div className="grid grid-cols-1 gap-2.5">
-                  {toursData.map((tour) => (
+                  {tours.map((tour) => (
                     <div
                       key={tour.id}
                       onClick={() => setTourId(tour.id)}
@@ -254,6 +267,11 @@ export const BookingModal: React.FC = () => {
                       </div>
                     </div>
                   ))}
+                  {tours.length === 0 && (
+                    <p className="rounded-xl border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-slate-500">
+                      {language === 'ru' ? 'Пока нет доступных туров.' : language === 'en' ? 'No tours are available yet.' : 'Hozircha turpaketlar mavjud emas.'}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -473,7 +491,7 @@ export const BookingModal: React.FC = () => {
 
               {/* Summary pill */}
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 flex justify-between items-center">
-                <span>{activeTourObj.title[language]} ({travelersCount} kishi)</span>
+                <span>{activeTourObj?.title[language] || t.tours.title} ({travelersCount} kishi)</span>
                 <span className="font-bold text-brand-blue">{bookingDate}</span>
               </div>
             </div>
@@ -505,7 +523,7 @@ export const BookingModal: React.FC = () => {
                 </div>
 
                 <div className="text-xs text-slate-700 space-y-1.5">
-                  <div><strong>{t.tours.title}:</strong> {activeTourObj.title[language]}</div>
+                  <div><strong>{t.tours.title}:</strong> {activeTourObj?.title[language] || t.tours.title}</div>
                   <div><strong>{t.booking.selectDate}:</strong> {bookingDate}</div>
                   <div><strong>{t.booking.fullName}:</strong> {fullName}</div>
                   <div><strong>{t.booking.phone}:</strong> {phoneNumber} ({communicationChannel.toUpperCase()})</div>
@@ -579,6 +597,7 @@ export const BookingModal: React.FC = () => {
                 type="button"
                 onClick={handleNext}
                 className="flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-sm px-6 py-2.5 rounded-full transition shadow-md"
+                disabled={step === 1 && tours.length === 0}
               >
                 <span>{t.booking.nextBtn}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -588,6 +607,7 @@ export const BookingModal: React.FC = () => {
                 type="button"
                 onClick={handleSubmit}
                 className="flex items-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold text-sm px-7 py-2.5 rounded-full transition shadow-md transform hover:scale-[1.02]"
+                disabled={!activeTourObj}
               >
                 <span>{t.booking.submitBtn}</span>
                 <Check className="w-4 h-4" />

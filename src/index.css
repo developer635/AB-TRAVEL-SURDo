@@ -13,6 +13,25 @@
     scroll-behavior: smooth;
   }
 
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-wrap: break-word;
+  }
+
+  img,
+  video,
+  svg {
+    max-width: 100%;
+  }
+
   /* High contrast mode */
   html.high-contrast {
     filter: contrast(125%);

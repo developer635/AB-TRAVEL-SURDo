@@ -1,5 +1,4 @@
-import React, { useState, useMemo } from 'react';
-import { toursData } from '../data/toursData';
+import React, { useState, useMemo, useEffect } from 'react';
 import { TourCard } from '../components/TourCard';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
@@ -13,10 +12,20 @@ import {
   Video,
   Check
 } from 'lucide-react';
+import { Tour } from '../types';
+import { mapApiTour } from '../utils/apiMappers';
 
 export const ToursPage: React.FC = () => {
   const { t, language } = useLanguage();
   const { openSignVideoModal } = useAccessibility();
+  const [tours, setTours] = useState<Tour[]>([]);
+
+  useEffect(() => {
+    fetch('/api/tours')
+      .then((response) => response.json())
+      .then((data) => setTours(data.success && Array.isArray(data.tours) ? data.tours.map(mapApiTour) : []))
+      .catch(() => setTours([]));
+  }, []);
 
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -31,7 +40,7 @@ export const ToursPage: React.FC = () => {
   ];
 
   const filteredTours = useMemo(() => {
-    return toursData.filter((tour) => {
+    return tours.filter((tour) => {
       // Category check
       if (activeCategory === 'historical' && tour.category.en !== 'Historical') return false;
       if (activeCategory === 'nature' && tour.category.en !== 'Nature & Mountains') return false;
@@ -52,7 +61,7 @@ export const ToursPage: React.FC = () => {
 
       return true;
     });
-  }, [activeCategory, searchQuery, filterSurdoOnly, filterWheelchairOnly, language]);
+  }, [tours, activeCategory, searchQuery, filterSurdoOnly, filterWheelchairOnly, language]);
 
   return (
     <div className="py-12 sm:py-16 bg-brand-light-bg min-h-screen">

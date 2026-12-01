@@ -83,13 +83,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
           : 'bg-gradient-to-b from-black/40 via-black/15 to-transparent text-white py-3'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18">
+      <div className="max-w-7xl mx-auto px-3 sm:px-5 xl:px-6">
+        <div className="flex min-h-16 sm:min-h-[4.5rem] items-center justify-between gap-3">
           
           {/* Logo & Brand Name */}
           <button
             onClick={() => { onNavigate('home'); setMobileMenuOpen(false); }}
-            className="flex items-center gap-3 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green rounded-xl p-1"
+            className="flex shrink-0 items-center gap-2 sm:gap-2.5 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green rounded-xl p-1"
             aria-label="AB Travel Surdo Asosiy sahifa"
           >
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
@@ -99,18 +99,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
                 className="w-full h-full object-contain filter drop-shadow-md"
               />
             </div>
-            <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-extrabold tracking-wide uppercase leading-tight text-white drop-shadow">
+            <div className="flex min-w-0 flex-col">
+              <span className="whitespace-nowrap text-base sm:text-lg font-extrabold tracking-wide uppercase leading-tight text-white drop-shadow">
                 AB TRAVEL
               </span>
-              <span className="text-xs sm:text-sm font-black tracking-widest text-brand-green leading-none">
+              <span className="whitespace-nowrap text-[11px] sm:text-xs font-black tracking-widest text-brand-green leading-none">
                 SURDO
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center space-x-1" aria-label="Asosiy navigatsiya">
+          <nav className="hidden 2xl:flex min-w-0 flex-1 items-center justify-center gap-0.5" aria-label="Asosiy navigatsiya">
             {navLinks.map((item) => {
               const Icon = item.icon;
               const isActive = currentPage === item.id;
@@ -118,17 +118,17 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
                 <button
                   key={item.id}
                   onClick={() => onNavigate(item.id)}
-                  className={`relative flex items-center gap-2 px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 ${
+                  className={`relative flex shrink-0 items-center gap-1.5 px-2 py-2 text-xs font-medium rounded-xl transition-all duration-200 ${
                     isActive
                       ? 'text-white font-bold bg-white/10'
                       : 'text-white/85 hover:text-white hover:bg-white/10'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-brand-green' : 'text-white/70'}`} />
-                  <span>{item.label}</span>
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-brand-green' : 'text-white/70'}`} />
+                  <span className="whitespace-nowrap">{item.label}</span>
                   {isActive && (
-                    <span className="absolute bottom-1 left-3.5 right-3.5 h-0.5 bg-brand-green rounded-full"></span>
+                    <span className="absolute bottom-1 left-2 right-2 h-0.5 bg-brand-green rounded-full"></span>
                   )}
                 </button>
               );
@@ -136,13 +136,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
           </nav>
 
           {/* Right Actions: Language Switcher, Accessibility & "Bron qilish" CTA Button */}
-          <div className="hidden sm:flex items-center space-x-3">
+          <div className="hidden 2xl:flex shrink-0 items-center gap-2">
             
             {/* Quick High Contrast Toggle */}
             <button
               type="button"
               onClick={toggleHighContrast}
-              className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full border border-white/30 backdrop-blur-sm transition-all focus-visible:outline-white ${
+              className={`flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-full border border-white/30 backdrop-blur-sm transition-all focus-visible:outline-white ${
                 highContrast ? 'bg-amber-400 text-slate-900 font-extrabold shadow-md' : 'bg-black/25 text-white hover:bg-black/45'
               }`}
               title={t.a11y.highContrast}
@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
               <button
                 type="button"
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-full border border-white/30 bg-black/25 text-white hover:bg-black/45 backdrop-blur-sm transition-all focus-visible:outline-white"
+              className="flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-bold rounded-full border border-white/30 bg-black/25 text-white hover:bg-black/45 backdrop-blur-sm transition-all focus-visible:outline-white"
                 aria-expanded={langDropdownOpen}
                 aria-haspopup="true"
                 aria-label={t.nav.language}
@@ -201,7 +201,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
             {/* Prominent Blue "Bron qilish" Button */}
             <button
               onClick={() => openBooking()}
-              className="group flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 border border-white/20 focus-visible:outline-brand-blue"
+              className="group flex shrink-0 items-center gap-1.5 whitespace-nowrap bg-brand-blue hover:bg-brand-blue-dark text-white font-bold text-xs px-3.5 py-2.5 rounded-full shadow-lg hover:shadow-xl transition-all duration-200 border border-white/20 focus-visible:outline-brand-blue"
             >
               <span>{t.nav.bookNow}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -209,7 +209,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
           </div>
 
           {/* Mobile Menu Button & Quick Lang Switcher */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex 2xl:hidden shrink-0 items-center gap-2">
             <button
               onClick={() => {
                 const nextLang: Language = language === 'uz' ? 'ru' : language === 'ru' ? 'en' : 'uz';

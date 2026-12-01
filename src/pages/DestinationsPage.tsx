@@ -1,10 +1,10 @@
-import React from 'react';
-import { destinationsData } from '../data/destinationsData';
+import React, { useEffect, useState } from 'react';
 import { DestinationCard } from '../components/DestinationCard';
 import { useLanguage } from '../context/LanguageContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { PageId, Destination } from '../types';
 import { MapPin, Video, CheckCircle2, Award } from 'lucide-react';
+import { mapApiDestination } from '../utils/apiMappers';
 
 interface DestinationsPageProps {
   onNavigate: (page: PageId) => void;
@@ -13,6 +13,14 @@ interface DestinationsPageProps {
 export const DestinationsPage: React.FC<DestinationsPageProps> = ({ onNavigate }) => {
   const { t, language } = useLanguage();
   const { openSignVideoModal } = useAccessibility();
+  const [destinations, setDestinations] = useState<Destination[]>([]);
+
+  useEffect(() => {
+    fetch('/api/destinations')
+      .then((response) => response.json())
+      .then((data) => setDestinations(data.success && Array.isArray(data.destinations) ? data.destinations.map(mapApiDestination) : []))
+      .catch(() => setDestinations([]));
+  }, []);
 
   const handleExplore = (_dest: Destination) => {
     onNavigate('tours');
@@ -50,13 +58,18 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ onNavigate }
 
         {/* Destinations Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {destinationsData.map((dest) => (
+          {destinations.map((dest) => (
             <DestinationCard 
               key={dest.id} 
               destination={dest} 
               onExplore={handleExplore} 
             />
           ))}
+          {destinations.length === 0 && (
+            <p className="md:col-span-2 lg:col-span-3 rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-10 text-center text-sm text-slate-500">
+              {language === 'ru' ? 'Пока нет доступных направлений.' : language === 'en' ? 'No destinations are available yet.' : 'Hozircha yo‘nalishlar mavjud emas.'}
+            </p>
+          )}
         </div>
 
         {/* Inclusive Tourism Standards in Historic Cities */}
