@@ -245,7 +245,7 @@ export const translations = {
       rights: "Barcha huquqlar himoyalangan.",
       noAudioNotice: "100% ovozsiz vizual xizmat kafolatlangan.",
       city: "Xorazm, O'zbekiston",
-      year: "2025",
+      year: "2026",
     }
   },
   ru: {
@@ -494,7 +494,7 @@ export const translations = {
       rights: "Все права защищены.",
       noAudioNotice: "100% визуальный сервис без звуковых барьеров.",
       city: "Хорезм, Узбекистан",
-      year: "2025",
+      year: "2026",
     }
   },
   en: {
@@ -743,7 +743,7 @@ export const translations = {
       rights: "All rights reserved.",
       noAudioNotice: "100% visual service guarantee without audio barriers.",
       city: "Khorezm, Uzbekistan",
-      year: "2025",
+      year: "2026",
     }
   }
 };

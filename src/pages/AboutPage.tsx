@@ -24,6 +24,16 @@ export const AboutPage: React.FC = () => {
   const { openSignVideoModal } = useAccessibility();
   const homeContent = useHomepageContent();
   const teamMembers: TeamMember[] = Array.isArray(homeContent.teamMembers) ? homeContent.teamMembers : defaultTeamMembers;
+  const teamCount = teamMembers.length;
+  const teamGridClass = teamCount === 1
+    ? 'grid-cols-1 max-w-xl mx-auto'
+    : teamCount === 2
+      ? 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto'
+      : teamCount === 3
+        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+        : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+  const teamCardSize = teamCount === 1 ? 'p-8 sm:p-10' : teamCount > 4 ? 'p-3 sm:p-4' : 'p-5 sm:p-6';
+  const teamPhotoSize = teamCount === 1 ? 'w-36 h-36' : teamCount > 4 ? 'w-20 h-20' : 'w-28 h-28';
   const teamCopy = homeContent[language]?.about || {};
 
   return (
@@ -122,7 +132,7 @@ export const AboutPage: React.FC = () => {
         </div>
 
         {/* Certified Team */}
-        <div className="bg-brand-navy rounded-3xl p-8 sm:p-12 text-white">
+        {teamCount > 0 && <div className="bg-brand-navy rounded-3xl p-5 sm:p-8 lg:p-12 text-white">
           <div className="max-w-2xl mb-10">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-green">
               {teamCopy.teamTag || t.about.teamTag}
@@ -135,16 +145,16 @@ export const AboutPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className={`grid ${teamGridClass} gap-4 sm:gap-6`}>
             {teamMembers.map((member: TeamMember, i: number) => (
-              <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-4 text-center space-y-3">
+              <div key={member.id || i} className={`bg-white/5 border border-white/10 rounded-2xl ${teamCardSize} text-center space-y-3 sm:space-y-4 hover:bg-white/10 hover:border-brand-green/40 transition-colors`}>
                 <img
                   src={member.image}
                   alt={member.name}
-                  className="w-24 h-24 rounded-full mx-auto object-cover object-top border-2 border-brand-green shadow-md"
+                  className={`${teamPhotoSize} rounded-full mx-auto object-cover object-top border-2 border-brand-green shadow-md`}
                 />
                 <div>
-                  <h4 className="text-sm font-bold text-white">{member.name}</h4>
+                  <h4 className={`${teamCount === 1 ? 'text-lg sm:text-xl' : teamCount > 4 ? 'text-xs sm:text-sm' : 'text-sm'} font-bold text-white`}>{member.name}</h4>
                   <p className="text-[11px] text-brand-blue-light mt-0.5">{member.role?.[language]}</p>
                   <span className="inline-block mt-2 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-brand-green">
                     {member.experience?.[language]}
@@ -153,7 +163,7 @@ export const AboutPage: React.FC = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div>}
 
       </div>
     </div>

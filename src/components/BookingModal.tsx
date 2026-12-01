@@ -145,11 +145,11 @@ export const BookingModal: React.FC = () => {
         setRequestCode(data.code);
       } else {
         const randomNum = Math.floor(1000 + Math.random() * 9000);
-        setRequestCode(`AB-2025-${randomNum}`);
+        setRequestCode(`AB-${new Date().getFullYear()}-${randomNum}`);
       }
     } catch (err) {
       const randomNum = Math.floor(1000 + Math.random() * 9000);
-      setRequestCode(`AB-2025-${randomNum}`);
+      setRequestCode(`AB-${new Date().getFullYear()}-${randomNum}`);
     }
 
     setStep(4);

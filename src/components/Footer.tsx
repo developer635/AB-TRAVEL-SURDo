@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           
           <div className="flex items-center gap-3">
-            <span>© {t.footer.year} AB Travel Surdo. {t.footer.rights}</span>
+            <span>© {new Date().getFullYear()} AB Travel Surdo. {t.footer.rights}</span>
             <span>•</span>
             <a 
               href="/admin" 
