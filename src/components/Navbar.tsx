@@ -90,21 +90,21 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, isTrans
           <button
             onClick={() => { onNavigate('home'); setMobileMenuOpen(false); }}
             className="flex shrink-0 items-center gap-2 sm:gap-2.5 group text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green rounded-xl p-1"
-            aria-label="AB Travel Surdo Asosiy sahifa"
+            aria-label="SignWay Asosiy sahifa"
           >
             <div className="relative w-11 h-11 sm:w-12 sm:h-12 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
               <img 
                 src="/assets/logo.png" 
-                alt="AB Travel Surdo Logo" 
+                alt="SignWay Logo" 
                 className="w-full h-full object-contain filter drop-shadow-md"
               />
             </div>
             <div className="flex min-w-0 flex-col">
-              <span className="whitespace-nowrap text-base sm:text-lg font-extrabold tracking-wide uppercase leading-tight text-white drop-shadow">
-                AB TRAVEL
+              <span className="whitespace-nowrap text-base sm:text-lg font-extrabold tracking-tight leading-tight text-white drop-shadow">
+                SignWay
               </span>
-              <span className="whitespace-nowrap text-[11px] sm:text-xs font-black tracking-widest text-brand-green leading-none">
-                SURDO
+              <span className="whitespace-nowrap text-[10px] sm:text-[11px] font-bold tracking-widest uppercase text-brand-green leading-none">
+                INKLYUZIV TURIZM
               </span>
             </div>
           </button>

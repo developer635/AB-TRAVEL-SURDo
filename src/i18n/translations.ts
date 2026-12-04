@@ -58,7 +58,7 @@ export const translations = {
     },
     whyUs: {
       titleLine1: "Nega",
-      titleLine2: "AB Travel Surdo?",
+      titleLine2: "SignWay?",
       subtitle: "Biz inklyuziv turizmni birinchi o'ringa qo'yamiz.",
       surdoTitle: "Surdo-gidlar",
       surdoDesc: "Imo-ishora tilidagi tushuntirish",
@@ -89,13 +89,13 @@ export const translations = {
     aboutHighlight: {
       subBadge: "Biz haqimizda",
       title: "Inklyuziv turizm — birgalikda imkoniyat",
-      description: "AB Travel Surdo — eshitishida va gapirishida nuqsoni bo'lgan insonlar uchun mo'ljallangan maxsus turistik yo'nalish.",
+      description: "SignWay — eshitishida va gapirishida nuqsoni bo'lgan insonlar uchun mo'ljallangan maxsus turistik yo'nalish.",
       readMore: "Batafsil",
     },
     testimonials: {
       subBadge: "Mijozlar fikri",
       title: "Sayohatchilarimiz taassurotlari",
-      quote: "AB Travel Surdo bilan sayohat qilish men uchun yangi imkoniyat bo'ldi. Rahmat!",
+      quote: "SignWay bilan sayohat qilish men uchun yangi imkoniyat bo'ldi. Rahmat!",
       author: "Dilnoza Rahimova",
     },
     ctaBanner: {
@@ -142,7 +142,7 @@ export const translations = {
       badge: "Imo-ishora tili markazi",
       title: "Biz bilan ovozsiz ham to'liq tushunish oson",
       description: "Sayohatingiz davomida barcha ma'lumotlar xalqaro va O'zbek imo-ishora tilida professional surdo-tarjimonlar orqali taqdim etiladi.",
-      videoTitle: "AB Travel Surdo xizmati haqida video-yo'riqnoma",
+      videoTitle: "SignWay xizmati haqida video-yo'riqnoma",
       videoSubtitle: "Imo-ishora tili va o'zbekcha matnli subtitr bilan",
       keyPoints: [
         "Malakali surdo-gidlar doimiy hamrohlik qiladi",
@@ -159,7 +159,7 @@ export const translations = {
       teamTag: "Mutaxassislarimiz",
       teamTitle: "Malakali surdo-gidlar va yo'l boshlovchilar",
       teamDescription: "Bizning barcha surdo-gidlarimiz maxsus xalqaro sertifikatga ega va imo-ishora tilida erkin muloqot qiladi.",
-      p1: "AB Travel Surdo — O'zbekistonda eshitish va gapirishida nuqsoni bo'lgan insonlar, ularning oila a'zolari va barcha inklyuziv sayohat ixlosmandlari uchun maxsus tashkil etilgan innovatsion turistik loyihadir.",
+      p1: "SignWay — O'zbekistonda eshitish va gapirishida nuqsoni bo'lgan insonlar, ularning oila a'zolari va barcha inklyuziv sayohat ixlosmandlari uchun maxsus tashkil etilgan innovatsion turistik loyihadir.",
       p2: "Biz sayohat qilish har bir insonning ajralmas huquqi ekaniga ishonamiz. Shuning uchun ham marshrutlarimiz ovozli tushuntirishlarga emas, yuksak darajadagi vizual tajriba, surdo-tarjima va to'siqsiz qulayliklarga tayanadi.",
       features: [
         {
@@ -307,7 +307,7 @@ export const translations = {
     },
     whyUs: {
       titleLine1: "Почему",
-      titleLine2: "AB Travel Surdo?",
+      titleLine2: "SignWay?",
       subtitle: "Мы ставим инклюзивный туризм на первое место.",
       surdoTitle: "Сурдогиды",
       surdoDesc: "Объяснение на жестовом языке",
@@ -338,13 +338,13 @@ export const translations = {
     aboutHighlight: {
       subBadge: "О нас",
       title: "Инклюзивный туризм — общие возможности",
-      description: "AB Travel Surdo — специальное туристическое направление, созданное для людей с нарушениями слуха и речи.",
+      description: "SignWay — специальное туристическое направление, созданное для людей с нарушениями слуха и речи.",
       readMore: "Подробнее",
     },
     testimonials: {
       subBadge: "Отзывы клиентов",
       title: "Впечатления наших путешественников",
-      quote: "Путешествие с AB Travel Surdo открыло для меня новые горизонты. Спасибо огромное!",
+      quote: "Путешествие с SignWay открыло для меня новые горизонты. Спасибо огромное!",
       author: "Дильноза Рахимова",
     },
     ctaBanner: {
@@ -391,7 +391,7 @@ export const translations = {
       badge: "Центр жестового языка",
       title: "С нами легко понимать мир без звука",
       description: "Во время всех экскурсий информация передается на жестовом языке профессиональными переводчиками.",
-      videoTitle: "Видеогид о сервисе AB Travel Surdo",
+      videoTitle: "Видеогид о сервисе SignWay",
       videoSubtitle: "На жестовом языке с текстовыми субтитрами",
       keyPoints: [
         "Квалифицированные сурдогиды сопровождают группу",
@@ -408,7 +408,7 @@ export const translations = {
       teamTag: "Наша команда",
       teamTitle: "Квалифицированные сурдогиды и экскурсоводы",
       teamDescription: "Наши сурдопереводчики имеют специальную подготовку и свободно общаются на жестовом языке.",
-      p1: "AB Travel Surdo — инновационный туристический проект в Узбекистане для людей с нарушениями слуха и речи.",
+      p1: "SignWay — инновационный туристический проект в Узбекистане для людей с нарушениями слуха и речи.",
       p2: "Мы убеждены, что путешествия — это неотъемлемое право каждого.",
       features: [
         {
@@ -556,7 +556,7 @@ export const translations = {
     },
     whyUs: {
       titleLine1: "Why",
-      titleLine2: "AB Travel Surdo?",
+      titleLine2: "SignWay?",
       subtitle: "We prioritize inclusive tourism first and foremost.",
       surdoTitle: "Sign Guides",
       surdoDesc: "Sign language interpretation",
@@ -587,13 +587,13 @@ export const translations = {
     aboutHighlight: {
       subBadge: "About Us",
       title: "Inclusive tourism — shared opportunities",
-      description: "AB Travel Surdo — a dedicated travel initiative designed specifically for deaf and hard-of-hearing travelers.",
+      description: "SignWay — a dedicated travel initiative designed specifically for deaf and hard-of-hearing travelers.",
       readMore: "Learn More",
     },
     testimonials: {
       subBadge: "Traveler Reviews",
       title: "Impressions of Our Travelers",
-      quote: "Traveling with AB Travel Surdo opened new horizons for me. Thank you so much!",
+      quote: "Traveling with SignWay opened new horizons for me. Thank you so much!",
       author: "Dilnoza Rakhimova",
     },
     ctaBanner: {
@@ -640,7 +640,7 @@ export const translations = {
       badge: "Sign Language Hub",
       title: "Enjoy seamless travel without spoken sound",
       description: "All historical and practical details are presented in sign language by certified interpreters.",
-      videoTitle: "Video overview of AB Travel Surdo",
+      videoTitle: "Video overview of SignWay",
       videoSubtitle: "Presented in Sign Language with closed captions",
       keyPoints: [
         "Qualified sign-language guides accompany the tour",
@@ -657,7 +657,7 @@ export const translations = {
       teamTag: "Our Team",
       teamTitle: "Qualified sign-language guides",
       teamDescription: "Our sign-language guides have specialized training and communicate fluently in sign language.",
-      p1: "AB Travel Surdo is Uzbekistan's premier inclusive travel initiative created specifically for deaf and hard-of-hearing travelers.",
+      p1: "SignWay is Uzbekistan's premier inclusive travel initiative created specifically for deaf and hard-of-hearing travelers.",
       p2: "We believe that travel is everyone's birthright.",
       features: [
         {

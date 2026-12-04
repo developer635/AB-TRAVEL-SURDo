@@ -84,7 +84,7 @@ export const AboutPage: React.FC = () => {
             <div className="relative w-full max-w-sm aspect-square rounded-3xl bg-brand-light-bg p-8 flex items-center justify-center border border-slate-100 shadow-soft">
               <img
                 src="/assets/logo.png"
-                alt="AB Travel Surdo Emblem"
+                alt="SignWay Emblem"
                 className="w-full h-full object-contain filter drop-shadow-xl"
               />
             </div>

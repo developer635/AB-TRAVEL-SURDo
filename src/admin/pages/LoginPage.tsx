@@ -67,9 +67,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onGoToSetup, onExit }) => 
           {/* Logo & Branding */}
           <div className="text-center mb-8">
             <div className="inline-flex p-3 rounded-2xl bg-slate-50 border border-slate-100 mb-3 shadow-inner">
-              <img src="/assets/logo.png" alt="AB Travel" className="w-12 h-12 object-contain" />
+              <img src="/assets/logo.png" alt="SignWay" className="w-12 h-12 object-contain" />
             </div>
-            <h1 className="text-2xl font-extrabold text-[#102B50] tracking-tight">AB Travel Surdo</h1>
+            <h1 className="text-2xl font-extrabold text-[#102B50] tracking-tight">SignWay</h1>
             <p className="text-xs font-semibold text-slate-400 mt-1 uppercase tracking-widest flex items-center justify-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-brand-green" />
               Boshqaruv Tizimi
@@ -169,7 +169,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onGoToSetup, onExit }) => 
 
         {/* Security badge note */}
         <div className="text-center mt-6 text-[11px] text-slate-400 font-medium">
-          AB Travel Surdo Inklyuziv Turizm Platformasi • Himoyalangan xavfsiz boshqaruv
+          SignWay Inklyuziv Turizm Platformasi • Himoyalangan xavfsiz boshqaruv
         </div>
       </div>
     </div>

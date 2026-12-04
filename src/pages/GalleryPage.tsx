@@ -127,7 +127,7 @@ export const GalleryPage: React.FC = () => {
                 <article key={item.id} className="group relative min-w-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-900/5 transition hover:-translate-y-0.5 hover:shadow-xl">
                   {video ? (
                     <div className="relative aspect-[4/3] overflow-hidden bg-black">
-                      <video src={item.file_url} controls preload="metadata" className="h-full w-full object-cover" aria-label={item.original_name} />
+                      <video src={item.file_url} controls playsInline preload="metadata" className="h-full w-full object-cover" aria-label={item.original_name} />
                       <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur"><Play className="h-3 w-3 fill-current" />{copy.videos}</span>
                     </div>
                   ) : (

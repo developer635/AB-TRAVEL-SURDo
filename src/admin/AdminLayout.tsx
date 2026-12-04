@@ -180,9 +180,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         {/* Brand header */}
         <div className="p-6 border-b border-slate-800/80 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/assets/logo.png" alt="AB Travel" className="w-10 h-10 object-contain drop-shadow" />
+            <img src="/assets/logo.png" alt="SignWay" className="w-10 h-10 object-contain drop-shadow" />
             <div>
-              <div className="font-extrabold text-white text-base tracking-tight leading-tight">AB TRAVEL</div>
+              <div className="font-extrabold text-white text-base tracking-tight leading-tight">SignWay</div>
               <div className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                 SUPER ADMIN
@@ -263,8 +263,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           <div className="relative w-72 bg-[#102B50] flex flex-col z-10 text-slate-300">
             <div className="p-5 border-b border-slate-800 flex items-center justify-between">
               <div className="flex items-center gap-2.5">
-                <img src="/assets/logo.png" alt="AB Travel" className="w-8 h-8 object-contain" />
-                <span className="font-bold text-white text-base">AB Travel Admin</span>
+                <img src="/assets/logo.png" alt="SignWay" className="w-8 h-8 object-contain" />
+                <span className="font-bold text-white text-base">SignWay Admin</span>
               </div>
               <button onClick={() => setIsMobileMenuOpen(false)} className="p-1.5 text-slate-400 hover:text-white">
                 <X className="w-5 h-5" />

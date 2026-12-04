@@ -209,7 +209,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      {/* 3. NEGA AB TRAVEL SURDO? (WHY AB TRAVEL SURDO?) */}
+      {/* 3. NEGA SIGNWAY? (WHY SIGNWAY?) */}
       <section className="py-8 sm:py-12 bg-white" aria-labelledby="why-us-heading">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative rounded-3xl bg-[#f4f7fb] p-5 sm:p-8 lg:p-12 overflow-hidden border border-slate-100 shadow-sm">
@@ -573,14 +573,24 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
       {galleryMedia.length > 0 && (
         <section className="py-14 sm:py-20 bg-[#fbfcfd]" aria-labelledby="gallery-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="mb-8 sm:mb-10">
-              <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
-                <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
-                <span>{language === 'ru' ? 'Наши путешествия' : language === 'en' ? 'Our journeys' : 'Sayohatlarimiz'}</span>
+            <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2 text-xs font-bold text-brand-green uppercase tracking-wider mb-1">
+                  <span className="w-5 h-0.5 bg-brand-green rounded-full"></span>
+                  <span>{language === 'ru' ? 'Наши путешествия' : language === 'en' ? 'Our journeys' : 'Sayohatlarimiz'}</span>
+                </div>
+                <h2 id="gallery-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy tracking-tight">
+                  {language === 'ru' ? 'Галерея' : language === 'en' ? 'Gallery' : 'Galereya'}
+                </h2>
               </div>
-              <h2 id="gallery-heading" className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy tracking-tight">
-                {language === 'ru' ? 'Галерея' : language === 'en' ? 'Gallery' : 'Galereya'}
-              </h2>
+
+              <button
+                onClick={() => onNavigate('gallery')}
+                className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-blue-dark transition group self-start sm:self-auto"
+              >
+                <span>{language === 'ru' ? 'Смотреть все' : language === 'en' ? 'View all' : 'Barchasini ko‘rish'}</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </button>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5">
@@ -594,6 +604,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                           src={item.file_url}
                           className="w-full h-full object-cover"
                           controls
+                          playsInline
                           preload="metadata"
                           aria-label={item.original_name}
                         />
@@ -603,12 +614,19 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate }) => {
                         </div>
                       </>
                     ) : (
-                      <img
-                        src={item.file_url}
-                        alt={item.original_name}
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                      <button
+                        type="button"
+                        onClick={() => onNavigate('gallery')}
+                        className="block w-full h-full"
+                        aria-label={item.original_name}
+                      >
+                        <img
+                          src={item.file_url}
+                          alt={item.original_name}
+                          loading="lazy"
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      </button>
                     )}
                   </div>
                 );

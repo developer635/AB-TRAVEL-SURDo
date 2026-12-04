@@ -124,7 +124,7 @@ export const LiveWebsitePreview: React.FC<LiveWebsitePreviewProps> = ({
             <div className="relative z-10 flex items-center justify-between pb-4 border-b border-white/10">
               <div className="flex items-center gap-2">
                 <img src="/assets/logo.png" alt="Logo" className="w-7 h-7 object-contain" />
-                <span className="font-extrabold text-xs tracking-wider uppercase">AB TRAVEL SURDO</span>
+                <span className="font-extrabold text-xs tracking-wider">SignWay</span>
               </div>
               <div className="flex items-center gap-2 text-[10px]">
                 <span className="px-2 py-0.5 rounded-full bg-white/10 font-bold uppercase">{activeLang}</span>

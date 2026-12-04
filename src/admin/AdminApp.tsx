@@ -32,7 +32,7 @@ const AdminRootContent: React.FC<AdminRootProps> = ({ onExitAdmin }) => {
     return (
       <div className="min-h-screen bg-[#F5F7FB] flex flex-col items-center justify-center p-6 font-sans">
         <div className="w-12 h-12 border-3 border-brand-blue border-t-transparent rounded-full animate-spin mb-4"></div>
-        <div className="text-sm font-extrabold text-[#102B50] tracking-tight">AB Travel Surdo Admin</div>
+        <div className="text-sm font-extrabold text-[#102B50] tracking-tight">SignWay Admin</div>
         <div className="text-xs text-slate-400 mt-1">Xavfsiz ulanish tekshirilmoqda...</div>
       </div>
     );

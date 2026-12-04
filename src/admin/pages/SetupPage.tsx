@@ -64,7 +64,7 @@ export const SetupPage: React.FC<SetupPageProps> = ({ onSuccess, onExit }) => {
             </div>
             <h1 className="text-2xl font-extrabold text-[#102B50] tracking-tight">Super Admin Sozlash</h1>
             <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-              AB Travel Surdo boshqaruv tizimini birinchi marta ishga tushirish uchun boshqaruvchi hisobini yarating.
+              SignWay boshqaruv tizimini birinchi marta ishga tushirish uchun boshqaruvchi hisobini yarating.
             </p>
           </div>
 

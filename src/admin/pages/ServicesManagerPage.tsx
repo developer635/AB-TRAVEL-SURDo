@@ -63,7 +63,7 @@ export const ServicesManagerPage: React.FC = () => {
             Inklyuziv xizmatlar boshqaruvi
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            "Nega AB Travel Surdo?" bo‘limidagi 4 asosiy xizmat: Surdo-gidlar, Qulay transport, Mehmonxona, Maxsus turpaketlar.
+            "Nega SignWay?" bo‘limidagi 4 asosiy xizmat: Surdo-gidlar, Qulay transport, Mehmonxona, Maxsus turpaketlar.
           </p>
         </div>
 

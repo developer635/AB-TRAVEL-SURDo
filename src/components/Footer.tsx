@@ -33,21 +33,21 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <button
             onClick={() => onNavigate('home')}
             className="flex items-center gap-3 text-left focus:outline-none group"
-            aria-label="AB Travel Surdo"
+            aria-label="SignWay"
           >
             <div className="w-12 h-12 flex-shrink-0">
               <img 
                 src="/assets/logo.png" 
-                alt="AB Travel Surdo Logo" 
+                alt="SignWay Logo" 
                 className="w-full h-full object-contain filter drop-shadow" 
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-xl font-extrabold tracking-wide uppercase leading-tight text-white">
-                AB TRAVEL
+              <span className="text-xl font-extrabold tracking-tight leading-tight text-white">
+                SignWay
               </span>
-              <span className="text-sm font-black tracking-widest text-brand-green leading-none">
-                SURDO
+              <span className="text-xs font-bold tracking-widest uppercase text-brand-green leading-none">
+                INKLYUZIV TURIZM
               </span>
             </div>
           </button>
@@ -125,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
           
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center sm:justify-start">
-            <span>© {new Date().getFullYear()} AB Travel Surdo. {t.footer.rights}</span>
+            <span>© {new Date().getFullYear()} SignWay. {t.footer.rights}</span>
             <span>•</span>
             <span className="inline-flex items-center gap-1">
               <span>{language === 'ru' ? 'Разработчик:' : language === 'en' ? 'Developer:' : 'Dasturchi:'}</span>

@@ -130,7 +130,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigateTab }) =
             Xush kelibsiz, {user?.full_name || 'Admin'}! 👋
           </h1>
           <p className="text-sm text-blue-100 mt-1 max-w-xl">
-            AB Travel Surdo platformasining barcha kontenti, yangi bronlari va surdo-turizm xizmatlarini shu yerdan to'liq boshqaring.
+            SignWay platformasining barcha kontenti, yangi bronlari va surdo-turizm xizmatlarini shu yerdan to'liq boshqaring.
           </p>
         </div>
 

@@ -8,5 +8,5 @@ const PORT = process.env.PORT || 5001;
 await initDatabase();
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 AB Travel Surdo API Server running on http://localhost:${PORT}`);
+  console.log(`🚀 SignWay API Server running on http://localhost:${PORT}`);
 });

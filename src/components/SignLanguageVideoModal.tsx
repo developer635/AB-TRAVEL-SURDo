@@ -115,7 +115,7 @@ export const SignLanguageVideoModal: React.FC = () => {
             </div>
             <div>
               <h2 id="sign-video-title" className="text-sm sm:text-base font-extrabold leading-tight text-white">
-                {language === 'uz' ? "AB Travel Surdo — Video-yo'riqnoma" : language === 'ru' ? "AB Travel Surdo — Видео-инструкция" : "AB Travel Surdo — Video Guide"}
+                {language === 'uz' ? "SignWay — Video-yo'riqnoma" : language === 'ru' ? "SignWay — Видео-инструкция" : "SignWay — Video Guide"}
               </h2>
               <p className="text-[11px] text-emerald-400 font-medium">
                 {language === 'uz' ? "Imo-ishora tili va vizual tushuntirish bilan" : language === 'ru' ? "С жестовым языком и визуальным сопровождением" : "With Sign Language & Visual Interpreter"}
@@ -254,7 +254,7 @@ export const SignLanguageVideoModal: React.FC = () => {
 
         {/* Modal Footer helper text */}
         <div className="px-6 py-3 bg-[#0b1d36] border-t border-white/10 flex items-center justify-between text-xs text-white/70">
-          <span>AB Travel Surdo — O‘zbekiston bo‘ylab inklyuziv turizm xizmati</span>
+          <span>SignWay — O‘zbekiston bo‘ylab inklyuziv turizm xizmati</span>
           <button
             onClick={closeSignVideoModal}
             className="px-4 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition"

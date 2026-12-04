@@ -87,7 +87,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ onNavigate }
               </h2>
 
               <p className="text-sm text-slate-600 leading-relaxed">
-                Tarixiy obidalarimiz asrlar davomida barpo etilgan bo'lsa-da, AB Travel Surdo ularni har bir zamonaviy sayohatchi uchun to'liq moslashtiradi.
+                Tarixiy obidalarimiz asrlar davomida barpo etilgan bo'lsa-da, SignWay ularni har bir zamonaviy sayohatchi uchun to'liq moslashtiradi.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-semibold text-slate-700">
@@ -113,7 +113,7 @@ export const DestinationsPage: React.FC<DestinationsPageProps> = ({ onNavigate }
             <div className="lg:col-span-4 flex justify-center">
               <img
                 src="/assets/logo.png"
-                alt="AB Travel Surdo"
+                alt="SignWay"
                 className="w-48 h-48 object-contain filter drop-shadow-lg"
               />
             </div>

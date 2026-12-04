@@ -31,7 +31,7 @@ router.put('/', requireAuth, requireRole('super_admin'), async (req, res) => {
     `);
 
     await stmt.run(
-      b.site_name || 'AB Travel Surdo',
+      b.site_name || 'SignWay',
       b.site_logo || '/assets/logo.png',
       b.contact_phone || '+998 91 615 56 99',
       b.contact_telegram || '@Xaydarov_099',
@@ -43,7 +43,7 @@ router.put('/', requireAuth, requireRole('super_admin'), async (req, res) => {
       b.office_address_en || 'Tashkent city, Uzbekistan',
       b.default_language || 'uz',
       Boolean(b.maintenance_mode),
-      b.seo_global_title || "AB Travel Surdo — O'zbekistonda inklyuziv turizm",
+      b.seo_global_title || "SignWay — O'zbekistonda inklyuziv turizm",
       b.seo_global_desc || "Eshitishida va nutqida cheklovi bo'lgan insonlar uchun professional inklyuziv sayohatlar va surdo-gidlar xizmati."
     );
 

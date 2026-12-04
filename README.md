@@ -1,4 +1,4 @@
-# AB-TRAVEL-SURDO
+# SignWay
 
 > **O'zbekistonda eshitishida va nutqida nuqsoni bo'lgan insonlar uchun professional inklyuziv turizm xizmati.**
 > Rasmiy veb-sayt: [ab-travel.uz](https://ab-travel.uz)
@@ -7,7 +7,7 @@
 
 ## 🌟 Loyiha haqida
 
-**AB Travel Surdo** — O‘zbekiston bo‘ylab to‘siqsiz, to‘liq vizual va qulay sayohatlarni taqdim etuvchi zamonaviy xalqaro standartdagi turizm platformasi.
+**SignWay** — O‘zbekiston bo‘ylab to‘siqsiz, to‘liq vizual va qulay sayohatlarni taqdim etuvchi zamonaviy xalqaro standartdagi turizm platformasi.
 
 ### Asosiy imkoniyatlar:
 - **Imo-ishora tili videosi (Surdo-gid):** Barcha turlar va asosiy yo'nalishlar bo'yicha litsenziyalangan surdo-gidlar va video-yo'riqnomalar.
